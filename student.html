@@ -1,0 +1,5315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Dashboard - Online Examination Portal</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:linear-gradient(
+        180deg,
+        #eef6ff 0%,
+        #f8fbff 45%,
+        #f3f7fc 100%
+    );
+    color:#1f2937;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header{
+    background:linear-gradient(
+        135deg,
+        #123b7a,
+        #2563eb 55%,
+        #4f46e5
+    );
+    color:#fff;
+    padding:18px 20px;
+    box-shadow:0 3px 12px rgba(0,0,0,.18);
+}
+
+.header-inner{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+}
+
+.header-title{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.header-subtitle{
+    font-size:13px;
+    margin-top:5px;
+    opacity:.92;
+}
+
+.logout-btn,
+.primary-btn,
+.secondary-btn,
+.success-btn,
+.warning-btn{
+    color:#fff;
+    border:0;
+    padding:11px 18px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.2s;
+}
+
+.logout-btn{
+    background:#dc2626;
+    padding:10px 16px;
+}
+
+.primary-btn{
+    background:#2563eb;
+}
+
+.secondary-btn{
+    background:#64748b;
+}
+
+.success-btn{
+    background:#16a34a;
+}
+
+.warning-btn{
+    background:#d97706;
+}
+
+.logout-btn:hover,
+.primary-btn:hover,
+.secondary-btn:hover,
+.success-btn:hover,
+.warning-btn:hover{
+    transform:translateY(-1px);
+    opacity:.92;
+}
+
+button:disabled{
+    opacity:.6;
+    cursor:not-allowed;
+}
+
+/* =========================
+   MAIN
+========================= */
+
+.container{
+    max-width:1200px;
+    margin:25px auto;
+    padding:0 15px;
+}
+
+/* =========================
+   WELCOME
+========================= */
+
+.welcome-card,
+.section{
+    background:rgba(255,255,255,.97);
+    border-radius:14px;
+    padding:20px;
+    margin-bottom:20px;
+    box-shadow:0 3px 14px rgba(30,58,138,.08);
+    border:1px solid #e5edf8;
+}
+
+.welcome-card{
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #eef6ff
+        );
+    border-left:6px solid #2563eb;
+}
+
+.welcome-card h2,
+.section h3{
+    color:#1e3a8a;
+}
+
+.welcome-card h2{
+    margin:0 0 10px;
+}
+
+.welcome-card p{
+    margin:6px 0;
+}
+
+/* =========================
+   SUMMARY
+========================= */
+
+.summary-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.summary-card{
+    background:linear-gradient(
+        145deg,
+        #fff,
+        #f7fbff
+    );
+    border-radius:12px;
+    padding:18px;
+    box-shadow:0 3px 12px rgba(30,58,138,.08);
+    border:1px solid #e2e8f0;
+    position:relative;
+    overflow:hidden;
+}
+
+.summary-card::after{
+    content:"";
+    position:absolute;
+    right:-20px;
+    bottom:-25px;
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    background:#dbeafe;
+    opacity:.5;
+}
+
+.summary-title{
+    font-size:13px;
+    color:#64748b;
+    margin-bottom:8px;
+    position:relative;
+    z-index:1;
+}
+
+.summary-value{
+    font-size:27px;
+    font-weight:bold;
+    color:#1e3a8a;
+    position:relative;
+    z-index:1;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+.section h3{
+    margin-top:0;
+    border-bottom:2px solid #e5e7eb;
+    padding-bottom:11px;
+}
+
+/* =========================
+   SUBJECTS
+========================= */
+
+.subject-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.subject-card{
+    background:
+        linear-gradient(
+            145deg,
+            #f8fbff,
+            #ffffff
+        );
+    border:1px solid #dbeafe;
+    border-left:5px solid #2563eb;
+    border-radius:12px;
+    padding:18px;
+    transition:.2s;
+}
+
+.subject-card:hover{
+    transform:translateY(-2px);
+    box-shadow:0 5px 15px rgba(37,99,235,.12);
+}
+
+.subject-card-title{
+    font-size:17px;
+    font-weight:bold;
+    color:#1e3a8a;
+    margin-bottom:12px;
+}
+
+.subject-card-code{
+    font-size:14px;
+    color:#475569;
+}
+
+.subject-card-code strong{
+    color:#1f2937;
+}
+
+/* =========================
+   FORM
+========================= */
+
+select{
+    width:100%;
+    padding:12px;
+    border:1px solid #cbd5e1;
+    border-radius:8px;
+    background:#fff;
+    font-size:14px;
+    outline:none;
+}
+
+select:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 0 3px rgba(37,99,235,.1);
+}
+
+/* =========================
+   PAPER INFO
+========================= */
+
+.paper-info{
+    background:#f8fafc;
+    border:1px solid #dbeafe;
+    border-radius:10px;
+    padding:16px;
+    margin-top:15px;
+    display:none;
+}
+
+.paper-title-display{
+    font-size:20px;
+    font-weight:bold;
+    color:#1e3a8a;
+    margin-bottom:15px;
+}
+
+.paper-info-row{
+    display:grid;
+    grid-template-columns:200px 1fr;
+    gap:8px;
+    margin-bottom:10px;
+    padding-bottom:8px;
+    border-bottom:1px solid #edf2f7;
+}
+
+.paper-info-label{
+    font-weight:bold;
+    color:#475569;
+}
+
+.action-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:15px;
+}
+
+/* =========================
+   MESSAGES
+========================= */
+
+.message{
+    padding:12px 15px;
+    border-radius:8px;
+    margin:12px 0;
+    display:none;
+}
+
+.message.success{
+    display:block;
+    background:#dcfce7;
+    color:#166534;
+    border:1px solid #86efac;
+}
+
+.message.error{
+    display:block;
+    background:#fee2e2;
+    color:#991b1b;
+    border:1px solid #fca5a5;
+}
+
+.message.info{
+    display:block;
+    background:#dbeafe;
+    color:#1e40af;
+    border:1px solid #93c5fd;
+}
+
+.message.warning{
+    display:block;
+    background:#fef3c7;
+    color:#92400e;
+    border:1px solid #fcd34d;
+}
+
+.loading{
+    text-align:center;
+    padding:25px;
+    color:#64748b;
+}
+
+/* =========================
+   STATUS
+========================= */
+
+.status-box{
+    border-radius:9px;
+    padding:14px;
+    margin-bottom:15px;
+    border:1px solid #e5e7eb;
+    background:#f8fafc;
+}
+
+.status-label{
+    font-weight:bold;
+    margin-bottom:5px;
+}
+
+.status-value{
+    font-size:16px;
+}
+
+.status-submitted{
+    background:#dcfce7;
+    border-color:#86efac;
+    color:#166534;
+}
+
+.status-pending{
+    background:#fef3c7;
+    border-color:#fcd34d;
+    color:#92400e;
+}
+
+.status-edit{
+    background:#dbeafe;
+    border-color:#93c5fd;
+    color:#1e40af;
+}
+
+/* =========================
+   UPLOAD
+========================= */
+
+.file-area{
+    border:2px dashed #94a3b8;
+    border-radius:11px;
+    padding:18px;
+    background:#f8fafc;
+}
+
+.upload-options{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin:15px 0;
+}
+
+.upload-option{
+    border:2px solid #dbeafe;
+    background:#fff;
+    border-radius:11px;
+    padding:20px;
+    text-align:center;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.upload-option:hover{
+    border-color:#2563eb;
+    background:#eff6ff;
+    transform:translateY(-2px);
+}
+
+.upload-option-icon{
+    font-size:34px;
+    margin-bottom:8px;
+}
+
+.upload-option-title{
+    font-weight:bold;
+    color:#1e3a8a;
+    font-size:16px;
+}
+
+.upload-option-text{
+    font-size:12px;
+    color:#64748b;
+    margin-top:5px;
+}
+
+.file-input{
+    display:none;
+}
+
+.file-help{
+    font-size:13px;
+    color:#64748b;
+    margin-top:8px;
+    line-height:1.6;
+}
+
+/* =========================
+   PREVIEW
+========================= */
+
+.preview-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+    margin-top:15px;
+}
+
+.preview-item{
+    border:1px solid #cbd5e1;
+    border-radius:8px;
+    overflow:hidden;
+    background:#fff;
+}
+
+.preview-item img{
+    display:block;
+    width:100%;
+    height:150px;
+    object-fit:cover;
+}
+
+.preview-number{
+    padding:7px;
+    text-align:center;
+    font-size:12px;
+    font-weight:bold;
+    background:#f1f5f9;
+}
+
+/* =========================
+   PROGRESS
+========================= */
+
+.progress-container{
+    margin-top:15px;
+    display:none;
+}
+
+.progress-bar-background{
+    width:100%;
+    height:18px;
+    background:#e5e7eb;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    width:0;
+    height:100%;
+    background:#2563eb;
+    transition:width .2s;
+}
+
+.progress-text{
+    text-align:center;
+    margin-top:7px;
+    font-size:13px;
+    color:#475569;
+}
+
+/* =========================
+   RESULTS TABLE
+========================= */
+
+.table-wrap{
+    width:100%;
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:850px;
+}
+
+th,
+td{
+    border:1px solid #e5e7eb;
+    padding:11px;
+    text-align:left;
+}
+
+th{
+    background:#eff6ff;
+    color:#1e3a8a;
+}
+
+tr:nth-child(even){
+    background:#f8fafc;
+}
+
+.badge{
+    display:inline-block;
+    padding:5px 9px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.badge-green{
+    background:#dcfce7;
+    color:#166534;
+}
+
+.badge-yellow{
+    background:#fef3c7;
+    color:#92400e;
+}
+
+.badge-blue{
+    background:#dbeafe;
+    color:#1e40af;
+}
+
+.badge-red{
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+/* =========================
+   PDF MODAL
+========================= */
+
+.pdf-modal{
+    display:none;
+    position:fixed;
+    z-index:9999;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.75);
+}
+
+.pdf-modal-content{
+    position:relative;
+    width:95%;
+    height:94%;
+    margin:2% auto;
+    background:#fff;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.pdf-modal-header{
+    height:50px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 12px 0 18px;
+    background:#1e3a8a;
+    color:#fff;
+}
+
+.pdf-modal-title{
+    font-weight:bold;
+}
+
+.pdf-close{
+    border:0;
+    background:#dc2626;
+    color:#fff;
+    width:34px;
+    height:34px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:20px;
+}
+
+.pdf-frame{
+    width:100%;
+    height:calc(100% - 50px);
+    border:0;
+}
+
+/* =========================
+   OTHER
+========================= */
+
+.hidden{
+    display:none!important;
+}
+
+.small-text{
+    font-size:12px;
+    color:#64748b;
+}
+
+.edit-mode-banner{
+    background:#dbeafe;
+    border:1px solid #93c5fd;
+    color:#1e40af;
+    padding:12px;
+    border-radius:8px;
+    margin-bottom:15px;
+    font-weight:bold;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:900px){
+
+    .summary-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .subject-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .preview-grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+}
+
+@media(max-width:600px){
+
+    .header-inner{
+        align-items:flex-start;
+    }
+
+    .header-title{
+        font-size:18px;
+    }
+
+    .header-subtitle{
+        font-size:11px;
+    }
+
+    .summary-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .summary-value{
+        font-size:21px;
+    }
+
+    .section{
+        padding:15px;
+    }
+
+    .subject-grid{
+        grid-template-columns:1fr;
+    }
+
+    .preview-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .preview-item img{
+        height:125px;
+    }
+
+    .paper-info-row{
+        grid-template-columns:1fr;
+        gap:2px;
+    }
+
+    .action-row button{
+        width:100%;
+    }
+
+    .upload-options{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header class="header">
+
+<div class="header-inner">
+
+<div>
+    <div class="header-title">
+        🎓 Online Examination Portal
+    </div>
+
+    <div class="header-subtitle">
+        📚 Student Learning & Examination Dashboard
+    </div>
+</div>
+
+<button class="logout-btn" onclick="logout()">
+    🚪 Logout
+</button>
+
+</div>
+
+</header>
+
+
+<main class="container">
+
+<div id="globalMessage" class="message"></div>
+
+
+<!-- =========================
+     WELCOME
+========================= -->
+
+<section class="welcome-card">
+
+<h2 id="welcomeName">
+    👋 Welcome
+</h2>
+
+<p>
+    🪪 <strong>Student ID:</strong>
+    <span id="studentIdDisplay">-</span>
+</p>
+
+<p>
+    👨‍🎓 <strong>Student Name:</strong>
+    <span id="studentNameDisplay">-</span>
+</p>
+
+</section>
+
+
+<!-- =========================
+     SUMMARY
+========================= -->
+
+<section class="summary-grid">
+
+<div class="summary-card">
+
+<div class="summary-title">
+    📚 Assigned Subjects
+</div>
+
+<div class="summary-value" id="subjectCount">
+    0
+</div>
+
+</div>
+
+
+<div class="summary-card">
+
+<div class="summary-title">
+    📝 Question Papers
+</div>
+
+<div class="summary-value" id="paperCount">
+    0
+</div>
+
+</div>
+
+
+<div class="summary-card">
+
+<div class="summary-title">
+    📤 Submissions
+</div>
+
+<div class="summary-value" id="submissionCount">
+    0
+</div>
+
+</div>
+
+
+<div class="summary-card">
+
+<div class="summary-title">
+    🏆 Results
+</div>
+
+<div class="summary-value" id="resultCount">
+    0
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     ASSIGNED SUBJECTS
+========================= -->
+
+<section class="section">
+
+<h3>
+    📚 My Assigned Subjects
+</h3>
+
+<div id="subjectsLoading" class="loading">
+    ⏳ Loading assigned subjects...
+</div>
+
+<div id="subjectsGrid" class="subject-grid"></div>
+
+</section>
+
+
+<!-- =========================
+     QUESTION PAPERS
+========================= -->
+
+<section class="section">
+
+<h3>
+    📝 Question Papers
+</h3>
+
+<label for="paperSelect">
+    <strong>📄 Select Question Paper</strong>
+</label>
+
+<select id="paperSelect" onchange="showSelectedPaper()">
+
+<option value="">
+    -- Select Question Paper --
+</option>
+
+</select>
+
+
+<div id="paperInfo" class="paper-info">
+
+<div id="paperTitleDisplay" class="paper-title-display">
+</div>
+
+
+<div class="paper-info-row">
+
+<div class="paper-info-label">
+    📚 Subject
+</div>
+
+<div id="paperInfoSubject">
+    -
+</div>
+
+</div>
+
+
+<div class="paper-info-row">
+
+<div class="paper-info-label">
+    📄 Paper Title
+</div>
+
+<div id="paperInfoTitle">
+    -
+</div>
+
+</div>
+
+
+<div class="paper-info-row">
+
+<div class="paper-info-label">
+    🕐 Start Date &amp; Time
+</div>
+
+<div id="paperInfoStart">
+    -
+</div>
+
+</div>
+
+
+<div class="paper-info-row">
+
+<div class="paper-info-label">
+    🕐 End Date &amp; Time
+</div>
+
+<div id="paperInfoEnd">
+    -
+</div>
+
+</div>
+
+
+<div class="action-row">
+
+<button
+    id="viewPdfBtn"
+    class="primary-btn"
+    onclick="viewSelectedPaper()"
+>
+    👁️ View Question Paper
+</button>
+
+
+<button
+    id="downloadPdfBtn"
+    class="secondary-btn"
+    onclick="downloadSelectedPaper()"
+>
+    ⬇️ Download Question Paper
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     ANSWER SHEET
+========================= -->
+
+<section id="submissionSection" class="section hidden">
+
+<h3>
+    📤 Answer Sheet Submission
+</h3>
+
+
+<div class="status-box status-edit">
+
+<div class="status-label">
+    📄 Selected Question Paper
+</div>
+
+<div
+    id="submissionPaperName"
+    class="status-value"
+>
+    -
+</div>
+
+</div>
+
+
+<div
+    id="submissionStatusBox"
+    class="status-box status-pending"
+>
+
+<div class="status-label">
+    📌 Submission Status
+</div>
+
+<div
+    id="submissionStatusText"
+    class="status-value"
+>
+    Checking submission status...
+</div>
+
+</div>
+
+
+<div
+    class="edit-action-area"
+    style="margin-bottom:15px"
+>
+
+<button
+    id="editBtn"
+    class="warning-btn hidden"
+    onclick="startEditMode()"
+>
+    ✏️ Edit Submission
+</button>
+
+</div>
+
+
+<div
+    id="submissionMessage"
+    class="message"
+></div>
+
+
+<div
+    id="editModeBanner"
+    class="edit-mode-banner hidden"
+>
+
+✏️ Edit Mode:
+
+Please upload your new answer-sheet photos using
+📷 Camera or 📁 Choose File, then click
+🔄 Update Answer Sheet.
+
+</div>
+
+
+<div id="submissionArea" class="hidden">
+
+<div class="file-area">
+
+<strong>
+    📸 Answer Sheet Photos
+</strong>
+
+
+<div class="upload-options">
+
+<label
+    class="upload-option"
+    for="cameraInput"
+>
+
+<div class="upload-option-icon">
+    📷
+</div>
+
+<div class="upload-option-title">
+    Camera
+</div>
+
+<div class="upload-option-text">
+    Take answer-sheet photo
+</div>
+
+</label>
+
+
+<label
+    class="upload-option"
+    for="fileInput"
+>
+
+<div class="upload-option-icon">
+    📁
+</div>
+
+<div class="upload-option-title">
+    Choose File
+</div>
+
+<div class="upload-option-text">
+    Select photos from device
+</div>
+
+</label>
+
+</div>
+
+
+<input
+    type="file"
+    id="cameraInput"
+    class="file-input"
+    accept="image/*"
+    capture="environment"
+    onchange="handleCameraFiles()"
+>
+
+
+<input
+    type="file"
+    id="fileInput"
+    class="file-input"
+    accept="image/*"
+    multiple
+    onchange="handleFileFiles()"
+>
+
+
+<div class="file-help">
+
+📌 You can use the camera or choose answer-sheet photos.
+
+<br>
+
+📄 Keep pages clear and in correct order.
+
+<br>
+
+📸 Maximum 20 photos are allowed.
+
+<br>
+
+🔢 Minimum number of photos is checked by the server.
+
+</div>
+
+</div>
+
+
+<div
+    id="previewGrid"
+    class="preview-grid"
+></div>
+
+
+<div
+    id="progressContainer"
+    class="progress-container"
+>
+
+<div class="progress-bar-background">
+
+<div
+    id="progressBar"
+    class="progress-bar"
+></div>
+
+</div>
+
+
+<div
+    id="progressText"
+    class="progress-text"
+>
+    Preparing submission...
+</div>
+
+</div>
+
+
+<div class="action-row">
+
+<button
+    id="submitBtn"
+    class="success-btn"
+    onclick="submitAnswerSheet()"
+>
+    ✅ Submit Answer Sheet
+</button>
+
+
+<button
+    id="editSubmitBtn"
+    class="warning-btn hidden"
+    onclick="editAnswerSheet()"
+>
+    🔄 Update Answer Sheet
+</button>
+
+
+<button
+    id="cancelEditBtn"
+    class="secondary-btn hidden"
+    onclick="cancelEditMode()"
+>
+    ❌ Cancel Edit
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     RESULTS
+========================= -->
+
+<section class="section">
+
+<h3>
+    🏆 My Results
+</h3>
+
+
+<div
+    id="resultsLoading"
+    class="loading"
+>
+    ⏳ Loading results...
+</div>
+
+
+<div class="table-wrap">
+
+<table
+    id="resultsTable"
+    style="display:none"
+>
+
+<thead>
+
+<tr>
+
+<th>
+    Sr. No.
+</th>
+
+<th>
+    Subject
+</th>
+
+<th>
+    Paper
+</th>
+
+<th>
+    Marks Obtained
+</th>
+
+<th>
+    Total Marks
+</th>
+
+<th>
+    Percentage
+</th>
+
+<th>
+    Result
+</th>
+
+<th>
+    Remarks
+</th>
+
+</tr>
+
+</thead>
+
+
+<tbody id="resultsBody">
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+</main>
+
+
+<!-- =========================
+     PDF MODAL
+========================= -->
+
+<div
+    id="pdfModal"
+    class="pdf-modal"
+>
+
+<div class="pdf-modal-content">
+
+
+<div class="pdf-modal-header">
+
+<div
+    id="pdfModalTitle"
+    class="pdf-modal-title"
+>
+    Question Paper
+</div>
+
+
+<button
+    class="pdf-close"
+    onclick="closePdfModal()"
+>
+    ×
+</button>
+
+</div>
+
+
+<iframe
+    id="pdfFrame"
+    class="pdf-frame"
+    src=""
+></iframe>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   GOOGLE APPS SCRIPT API
+========================================================= */
+
+const API_URL =
+"https://script.google.com/macros/s/AKfycbxdzpQvRDFD8aoVanwPostU_19pTIjy_ruHwsLZ8slCjox831OxRNWfH94oXSsV_5ctUA/exec";
+
+
+/* =========================================================
+   API
+========================================================= */
+
+async function api(action,data={}){
+
+    const payload={
+        action,
+        ...data
+    };
+
+    const response=await fetch(
+        API_URL,
+        {
+            method:"POST",
+            body:JSON.stringify(payload)
+        }
+    );
+
+    const text=await response.text();
+
+    let result;
+
+    try{
+
+        result=JSON.parse(text);
+
+    }catch(e){
+
+        throw new Error(
+            "Invalid server response."
+        );
+
+    }
+
+    if(!result){
+
+        throw new Error(
+            "Empty server response."
+        );
+
+    }
+
+    if(
+        result.success===false &&
+        result.message
+    ){
+
+        throw new Error(
+            result.message
+        );
+
+    }
+
+    return result;
+
+}
+
+
+/* =========================================================
+   GLOBAL VARIABLES
+========================================================= */
+
+let studentId="";
+let studentName="";
+
+let subjects=[];
+let assignments=[];
+let allSubjectsForLookup=[];
+
+let allPapers=[];
+let papers=[];
+
+let results=[];
+
+let selectedPaper=null;
+
+let selectedFiles=[];
+
+let editingSubmission=false;
+
+let existingSubmission=null;
+
+
+/* =========================================================
+   PAGE LOAD
+========================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    loadSession
+);
+
+
+/* =========================================================
+   SESSION
+========================================================= */
+
+function loadSession(){
+
+    let session=null;
+
+
+    try{
+
+        let s=
+            sessionStorage.getItem(
+                "studentSession"
+            );
+
+        if(s){
+
+            session=JSON.parse(s);
+
+        }
+
+    }catch(e){}
+
+
+    if(!session){
+
+        try{
+
+            let s=
+                localStorage.getItem(
+                    "studentSession"
+                );
+
+            if(s){
+
+                session=JSON.parse(s);
+
+            }
+
+        }catch(e){}
+
+    }
+
+
+    if(session){
+
+        studentId=
+            session.studentId ||
+            session.studentID ||
+            session.id ||
+            "";
+
+        studentName=
+            session.studentName ||
+            session.name ||
+            session.fullName ||
+            "";
+
+    }
+
+
+    if(!studentId){
+
+        studentId=
+            sessionStorage.getItem(
+                "studentId"
+            ) ||
+            sessionStorage.getItem(
+                "studentID"
+            ) ||
+            localStorage.getItem(
+                "studentId"
+            ) ||
+            localStorage.getItem(
+                "studentID"
+            ) ||
+            "";
+
+    }
+
+
+    if(!studentName){
+
+        studentName=
+            sessionStorage.getItem(
+                "studentName"
+            ) ||
+            localStorage.getItem(
+                "studentName"
+            ) ||
+            "";
+
+    }
+
+
+    if(!studentId){
+
+        showGlobalMessage(
+            "Student session not found. Please login again.",
+            "error"
+        );
+
+        setTimeout(
+            ()=>{
+                location.href="index.html";
+            },
+            1500
+        );
+
+        return;
+
+    }
+
+
+    $("studentIdDisplay").textContent=
+        studentId;
+
+    $("studentNameDisplay").textContent=
+        studentName || "-";
+
+    $("welcomeName").textContent=
+        "👋 Welcome, " +
+        (studentName || studentId);
+
+
+    loadDashboard();
+
+}
+
+
+/* =========================================================
+   LOAD DASHBOARD
+========================================================= */
+
+async function loadDashboard(){
+
+    try{
+
+        await loadAssignments();
+
+        await loadSubjects();
+
+        await loadPapers();
+
+        await loadResults();
+
+        await updateSubmissionCount();
+
+    }catch(e){
+
+        console.error(e);
+
+        showGlobalMessage(
+            e.message ||
+            "Unable to load dashboard.",
+            "error"
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   ASSIGNMENTS
+========================================================= */
+
+async function loadAssignments(){
+
+    const r=
+        await api(
+            "getAssignments",
+            {
+                studentId
+            }
+        );
+
+
+    assignments=
+        r.assignments ||
+        r.records ||
+        r.data ||
+        r.results ||
+        [];
+
+
+    if(!Array.isArray(assignments)){
+
+        assignments=[];
+
+    }
+
+
+    assignments=
+        assignments.filter(
+            a=>
+                normalize(
+                    getValue(
+                        a,
+                        [
+                            "studentId",
+                            "studentID",
+                            "Student ID",
+                            "StudentID",
+                            "student_id"
+                        ]
+                    )
+                )===normalize(studentId)
+        );
+
+}
+
+
+/* =========================================================
+   SUBJECTS
+========================================================= */
+
+async function loadSubjects(){
+
+    const loading=
+        $("subjectsLoading");
+
+    loading.style.display="block";
+
+
+    try{
+
+        const r=
+            await api(
+                "getSubjects",
+                {
+                    studentId
+                }
+            );
+
+
+        allSubjectsForLookup=
+            r.subjects ||
+            r.records ||
+            r.data ||
+            r.results ||
+            [];
+
+
+        if(
+            !Array.isArray(
+                allSubjectsForLookup
+            )
+        ){
+
+            allSubjectsForLookup=[];
+
+        }
+
+
+        subjects=
+            filterAssignedSubjects(
+                allSubjectsForLookup
+            );
+
+
+        $("subjectCount").textContent=
+            subjects.length;
+
+
+        renderSubjects();
+
+
+    }catch(e){
+
+        subjects=[];
+
+        allSubjectsForLookup=[];
+
+        $("subjectCount").textContent="0";
+
+        loading.textContent=
+            "Unable to load assigned subjects.";
+
+        renderSubjects();
+
+        throw e;
+
+    }
+
+}
+
+
+/* =========================================================
+   FILTER ASSIGNED SUBJECTS
+========================================================= */
+
+function filterAssignedSubjects(list){
+
+    const ids=
+        new Set(
+            assignments
+            .map(
+                a=>
+                    getValue(
+                        a,
+                        [
+                            "subjectId",
+                            "subjectID",
+                            "Subject ID",
+                            "SubjectID",
+                            "subject_id"
+                        ]
+                    )
+            )
+            .filter(Boolean)
+            .map(normalize)
+        );
+
+
+    return Array.isArray(list)
+
+        ? list.filter(
+            s=>{
+                let id=
+                    getSubjectId(s);
+
+                return (
+                    id &&
+                    ids.has(
+                        normalize(id)
+                    )
+                );
+
+            }
+        )
+
+        : [];
+
+}
+
+
+/* =========================================================
+   RENDER SUBJECTS
+========================================================= */
+
+function renderSubjects(){
+
+    const loading=
+        $("subjectsLoading");
+
+    const grid=
+        $("subjectsGrid");
+
+
+    grid.innerHTML="";
+
+
+    if(!subjects.length){
+
+        loading.style.display="block";
+
+        loading.textContent=
+            "📚 No subjects assigned to you.";
+
+        return;
+
+    }
+
+
+    loading.style.display="none";
+
+
+    subjects.forEach(
+        s=>{
+
+            let d=
+                document.createElement(
+                    "div"
+                );
+
+            d.className=
+                "subject-card";
+
+
+            d.innerHTML=
+
+                "<div class='subject-card-title'>" +
+
+                "📚 " +
+
+                escapeHtml(
+                    getSubjectName(s) ||
+                    "Subject"
+                ) +
+
+                "</div>" +
+
+                "<div class='subject-card-code'>" +
+
+                "<strong>Subject Code:</strong> " +
+
+                escapeHtml(
+                    getSubjectCode(s) ||
+                    "-"
+                ) +
+
+                "</div>";
+
+
+            grid.appendChild(d);
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   QUESTION PAPERS
+========================================================= */
+
+async function loadPapers(){
+
+    try{
+
+        const r=
+            await api(
+                "getPapers",
+                {
+                    studentId
+                }
+            );
+
+
+        allPapers=
+            r.papers ||
+            r.records ||
+            r.data ||
+            r.results ||
+            [];
+
+
+        if(!Array.isArray(allPapers)){
+
+            allPapers=[];
+
+        }
+
+
+        papers=
+            filterAssignedPapers(
+                allPapers
+            );
+
+
+        $("paperCount").textContent=
+            papers.length;
+
+
+        renderPaperSelect();
+
+
+    }catch(e){
+
+        papers=[];
+
+        $("paperCount").textContent="0";
+
+        renderPaperSelect();
+
+        throw new Error(
+            "Unable to load question papers."
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   CHECK PUBLISHED
+========================================================= */
+
+function isPaperPublished(p){
+
+    const v=
+        getDeepFlexibleValue(
+            p,
+            [
+                "published",
+                "Published",
+                "isPublished",
+                "Is Published",
+                "is_published",
+                "publish",
+                "Publish",
+                "publicationStatus",
+                "Publication Status",
+                "publishedStatus",
+                "Published Status",
+                "publishStatus",
+                "Publish Status"
+            ]
+        );
+
+
+    if(v!==""){
+
+        let n=
+            normalize(v);
+
+
+        return [
+            "true",
+            "published",
+            "publish",
+            "yes",
+            "1"
+        ].includes(n);
+
+    }
+
+
+    const s=
+        getDeepFlexibleValue(
+            p,
+            [
+                "status",
+                "Status"
+            ]
+        );
+
+
+    return s!=="" ?
+
+        normalize(s)==="published"
+
+        :
+
+        true;
+
+}
+
+
+/* =========================================================
+   FILTER PAPERS
+========================================================= */
+
+function filterAssignedPapers(list){
+
+    const ids=
+        new Set(
+            assignments
+            .filter(
+                a=>
+                    normalize(
+                        getValue(
+                            a,
+                            [
+                                "studentId",
+                                "studentID",
+                                "Student ID",
+                                "StudentID"
+                            ]
+                        )
+                    )===normalize(studentId)
+            )
+            .map(
+                a=>
+                    getValue(
+                        a,
+                        [
+                            "subjectId",
+                            "subjectID",
+                            "Subject ID",
+                            "SubjectID",
+                            "subject_id"
+                        ]
+                    )
+            )
+            .filter(Boolean)
+            .map(normalize)
+        );
+
+
+    return Array.isArray(list)
+
+        ? list.filter(
+            p=>{
+
+                if(
+                    !isPaperPublished(p)
+                ){
+
+                    return false;
+
+                }
+
+
+                let sid=
+                    getPaperSubjectId(p);
+
+
+                return (
+                    !(sid && ids.size>0)
+                    ||
+                    ids.has(
+                        normalize(sid)
+                    )
+                );
+
+            }
+        )
+
+        : [];
+
+}
+
+
+/* =========================================================
+   PAPER SELECT
+========================================================= */
+
+function renderPaperSelect(){
+
+    const s=
+        $("paperSelect");
+
+
+    s.innerHTML=
+        '<option value="">-- Select Question Paper --</option>';
+
+
+    if(!papers.length){
+
+        let o=
+            document.createElement(
+                "option"
+            );
+
+        o.disabled=true;
+
+        o.textContent=
+            "No published question papers available";
+
+        s.appendChild(o);
+
+        return;
+
+    }
+
+
+    papers.forEach(
+        p=>{
+
+            let id=
+                getPaperId(p);
+
+            if(!id){
+
+                return;
+
+            }
+
+
+            let o=
+                document.createElement(
+                    "option"
+                );
+
+
+            o.value=id;
+
+
+            o.textContent=
+                "📄 " +
+                (
+                    getPaperSubjectName(p) ||
+                    "Subject"
+                ) +
+                " - " +
+                (
+                    getPaperTitle(p) ||
+                    "Question Paper"
+                );
+
+
+            s.appendChild(o);
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   SHOW PAPER
+========================================================= */
+
+function showSelectedPaper(){
+
+    const id=
+        $("paperSelect").value;
+
+    const info=
+        $("paperInfo");
+
+    const ss=
+        $("submissionSection");
+
+
+    if(!id){
+
+        selectedPaper=null;
+
+        info.style.display="none";
+
+        ss.classList.add("hidden");
+
+        resetSubmissionUI();
+
+        return;
+
+    }
+
+
+    selectedPaper=
+        papers.find(
+            p=>
+                normalize(
+                    getPaperId(p)
+                )===
+                normalize(id)
+        );
+
+
+    if(!selectedPaper){
+
+        info.style.display="none";
+
+        ss.classList.add("hidden");
+
+        return;
+
+    }
+
+
+    const subject=
+        getPaperSubjectName(
+            selectedPaper
+        );
+
+    const title=
+        getPaperTitle(
+            selectedPaper
+        );
+
+    const start=
+        getPaperStartDateTime(
+            selectedPaper
+        );
+
+    const end=
+        getPaperEndDateTime(
+            selectedPaper
+        );
+
+
+    $("paperTitleDisplay").textContent=
+        "📄 " +
+        (
+            title ||
+            "Question Paper"
+        );
+
+
+    $("paperInfoSubject").textContent=
+        subject || "-";
+
+
+    $("paperInfoTitle").textContent=
+        title || "-";
+
+
+    $("paperInfoStart").textContent=
+        formatDateTime(start);
+
+
+    $("paperInfoEnd").textContent=
+        formatDateTime(end);
+
+
+    info.style.display="block";
+
+    ss.classList.remove("hidden");
+
+
+    $("submissionPaperName").textContent=
+        (
+            subject ||
+            "Subject"
+        ) +
+        " - " +
+        (
+            title ||
+            "Question Paper"
+        );
+
+
+    resetSubmissionUI();
+
+    loadSubmissionStatus();
+
+}
+
+
+/* =========================================================
+   ASSIGNMENT / SUBJECT HELPERS
+========================================================= */
+
+function findMatchingAssignment(p){
+
+    const pid=
+        getPaperId(p);
+
+    const sid=
+        getPaperSubjectId(p);
+
+
+    let f=
+        assignments.find(
+            a=>{
+
+                let x=
+                    getValue(
+                        a,
+                        [
+                            "paperId",
+                            "paperID",
+                            "Paper ID",
+                            "PaperID",
+                            "paper_id",
+                            "questionPaperId",
+                            "Question Paper ID"
+                        ]
+                    );
+
+
+                return (
+                    x &&
+                    normalize(x)===
+                    normalize(pid)
+                );
+
+            }
+        );
+
+
+    if(f){
+
+        return f;
+
+    }
+
+
+    return sid ?
+
+        assignments.find(
+            a=>
+                normalize(
+                    getValue(
+                        a,
+                        [
+                            "subjectId",
+                            "subjectID",
+                            "Subject ID",
+                            "SubjectID",
+                            "subject_id"
+                        ]
+                    )
+                )===
+                normalize(sid)
+        ) || null
+
+        :
+
+        null;
+
+}
+
+
+/* =========================================================
+   SUBJECT MATCH
+========================================================= */
+
+function findMatchingSubject(p){
+
+    const sid=
+        getPaperSubjectId(p);
+
+
+    if(!sid){
+
+        return null;
+
+    }
+
+
+    return (
+
+        allSubjectsForLookup || []
+    ).find(
+        s=>
+            normalize(
+                getSubjectId(s)
+            )===
+            normalize(sid)
+    )
+    ||
+    (
+        subjects || []
+    ).find(
+        s=>
+            normalize(
+                getSubjectId(s)
+            )===
+            normalize(sid)
+    )
+    ||
+    null;
+
+}
+
+
+/* =========================================================
+   PAPER METADATA
+========================================================= */
+
+function getPaperMetadataValue(
+    p,
+    keys
+){
+
+    let v=
+        getDeepFlexibleValue(
+            p,
+            keys
+        );
+
+
+    if(v!==""){
+
+        return v;
+
+    }
+
+
+    let a=
+        findMatchingAssignment(p);
+
+
+    if(a){
+
+        v=
+            getDeepFlexibleValue(
+                a,
+                keys
+            );
+
+        if(v!==""){
+
+            return v;
+
+        }
+
+    }
+
+
+    let s=
+        findMatchingSubject(p);
+
+
+    if(s){
+
+        v=
+            getDeepFlexibleValue(
+                s,
+                keys
+            );
+
+        if(v!==""){
+
+            return v;
+
+        }
+
+    }
+
+
+    return "";
+
+}
+
+
+/* =========================================================
+   START DATE TIME
+========================================================= */
+
+function getPaperStartDateTime(p){
+
+    return getPaperMetadataValue(
+        p,
+        [
+            "examStart",
+            "Exam Start",
+            "exam_start",
+            "ExamStart",
+            "examStartDateTime",
+            "Exam Start Date Time",
+            "exam_start_date_time",
+            "startDateTime",
+            "Start Date Time",
+            "start_date_time",
+            "examStartTime",
+            "Exam Start Time",
+            "ExamStartTime",
+            "startTime",
+            "Start Time",
+            "StartTime",
+            "start_time",
+            "start",
+            "Start",
+            "fromTime",
+            "From Time",
+            "from_time",
+            "from"
+        ]
+    );
+
+}
+
+
+/* =========================================================
+   END DATE TIME
+========================================================= */
+
+function getPaperEndDateTime(p){
+
+    return getPaperMetadataValue(
+        p,
+        [
+            "examEnd",
+            "Exam End",
+            "exam_end",
+            "ExamEnd",
+            "examEndDateTime",
+            "Exam End Date Time",
+            "exam_end_date_time",
+            "endDateTime",
+            "End Date Time",
+            "end_date_time",
+            "examEndTime",
+            "Exam End Time",
+            "ExamEndTime",
+            "endTime",
+            "End Time",
+            "EndTime",
+            "end_time",
+            "end",
+            "End",
+            "toTime",
+            "To Time",
+            "to_time",
+            "to"
+        ]
+    );
+
+}
+
+
+/* =========================================================
+   PAPER HELPERS
+========================================================= */
+
+function getPaperId(p){
+
+    return getValue(
+        p,
+        [
+            "paperId",
+            "paperID",
+            "Paper ID",
+            "PaperID",
+            "paper_id",
+            "id",
+            "ID"
+        ]
+    );
+
+}
+
+
+function getPaperSubjectId(p){
+
+    let v=
+        getDeepFlexibleValue(
+            p,
+            [
+                "subjectId",
+                "Subject ID",
+                "subjectID",
+                "SubjectID",
+                "subject_id"
+            ]
+        );
+
+
+    if(v){
+
+        return v;
+
+    }
+
+
+    return (
+        p &&
+        p.subject &&
+        typeof p.subject==="object"
+    )
+
+        ?
+
+        getSubjectId(
+            p.subject
+        )
+
+        :
+
+        "";
+
+}
+
+
+function getPaperSubjectName(p){
+
+    let v=
+        getDeepFlexibleValue(
+            p,
+            [
+                "subjectName",
+                "Subject Name",
+                "SubjectName",
+                "subject_name",
+                "subjectTitle",
+                "Subject Title",
+                "subject_title"
+            ]
+        );
+
+
+    if(v){
+
+        return correctBusinessStudies(v);
+
+    }
+
+
+    if(
+        p &&
+        p.subject &&
+        typeof p.subject==="object"
+    ){
+
+        v=
+            getSubjectName(
+                p.subject
+            );
+
+
+        if(v){
+
+            return v;
+
+        }
+
+    }
+
+
+    let a=
+        findMatchingAssignment(p);
+
+
+    if(a){
+
+        v=
+            getDeepFlexibleValue(
+                a,
+                [
+                    "subjectName",
+                    "Subject Name",
+                    "SubjectName",
+                    "subject_name",
+                    "subjectTitle",
+                    "Subject Title",
+                    "subject"
+                ]
+            );
+
+
+        if(v){
+
+            return correctBusinessStudies(v);
+
+        }
+
+    }
+
+
+    let s=
+        findMatchingSubject(p);
+
+
+    return s ?
+
+        getSubjectName(s)
+
+        :
+
+        "";
+
+}
+
+
+function getPaperTitle(p){
+
+    return getDeepFlexibleValue(
+        p,
+        [
+            "title",
+            "Title",
+            "paperTitle",
+            "Paper Title",
+            "paper_title",
+            "questionPaperTitle",
+            "Question Paper Title",
+            "name",
+            "Name",
+            "paper",
+            "Paper"
+        ]
+    );
+
+}
+
+
+function getPaperPdfUrl(p){
+
+    return getDeepFlexibleValue(
+        p,
+        [
+            "pdfUrl",
+            "PDF URL",
+            "PDF Url",
+            "pdfURL",
+            "pdf_url",
+            "fileUrl",
+            "fileURL",
+            "questionPaperUrl",
+            "questionPaperURL",
+            "questionPaperPdf",
+            "Question Paper PDF",
+            "url",
+            "URL"
+        ]
+    );
+
+}
+
+
+/* =========================================================
+   VIEW PDF
+========================================================= */
+
+function viewSelectedPaper(){
+
+    if(!selectedPaper){
+
+        return showSubmissionMessage(
+            "Please select a question paper first.",
+            "warning"
+        );
+
+    }
+
+
+    let u=
+        getPaperPdfUrl(
+            selectedPaper
+        );
+
+
+    if(!u){
+
+        return showSubmissionMessage(
+            "Question paper PDF is not available.",
+            "error"
+        );
+
+    }
+
+
+    $("pdfModalTitle").textContent=
+        "📄 " +
+        (
+            getPaperTitle(
+                selectedPaper
+            ) ||
+            "Question Paper"
+        );
+
+
+    $("pdfFrame").src=u;
+
+    $("pdfModal").style.display=
+        "block";
+
+}
+
+
+/* =========================================================
+   DOWNLOAD PDF
+========================================================= */
+
+function downloadSelectedPaper(){
+
+    if(!selectedPaper){
+
+        return showSubmissionMessage(
+            "Please select a question paper first.",
+            "warning"
+        );
+
+    }
+
+
+    let u=
+        getPaperPdfUrl(
+            selectedPaper
+        );
+
+
+    if(!u){
+
+        return showSubmissionMessage(
+            "Question paper PDF is not available.",
+            "error"
+        );
+
+    }
+
+
+    window.open(
+        u,
+        "_blank"
+    );
+
+}
+
+
+/* =========================================================
+   CLOSE PDF
+========================================================= */
+
+function closePdfModal(){
+
+    $("pdfModal").style.display=
+        "none";
+
+    $("pdfFrame").src="";
+
+}
+
+
+window.addEventListener(
+    "click",
+    e=>{
+
+        if(
+            e.target===
+            $("pdfModal")
+        ){
+
+            closePdfModal();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   SUBMISSION STATUS
+   Uses getSubmissions - same API used by Admin Panel
+========================================================= */
+
+async function loadSubmissionStatus(){
+
+    if(
+        !selectedPaper ||
+        editingSubmission
+    ){
+
+        return;
+
+    }
+
+
+    const text=
+        $("submissionStatusText");
+
+    const box=
+        $("submissionStatusBox");
+
+    const area=
+        $("submissionArea");
+
+    const edit=
+        $("editBtn");
+
+
+    text.textContent=
+        "Checking submission status...";
+
+    box.className=
+        "status-box status-pending";
+
+    existingSubmission=null;
+
+    area.classList.add(
+        "hidden"
+    );
+
+    edit.classList.add(
+        "hidden"
+    );
+
+
+    try{
+
+        const r=
+            await api(
+                "getSubmissions",
+                {
+                    studentId
+                }
+            );
+
+
+        const list=
+            r.submissions ||
+            r.records ||
+            r.data ||
+            r.results ||
+            [];
+
+
+        const arr=
+            Array.isArray(list)
+                ? list
+                : [];
+
+
+        const pid=
+            normalize(
+                getPaperId(
+                    selectedPaper
+                )
+            );
+
+
+        const sub=
+            arr.find(
+                x=>
+
+                    normalize(
+                        getValue(
+                            x,
+                            [
+                                "studentId",
+                                "studentID",
+                                "Student ID",
+                                "StudentID"
+                            ]
+                        )
+                    )===normalize(studentId)
+
+                    &&
+
+                    normalize(
+                        getValue(
+                            x,
+                            [
+                                "paperId",
+                                "paperID",
+                                "Paper ID",
+                                "PaperID"
+                            ]
+                        )
+                    )===pid
+            ) || null;
+
+
+        const has=
+            !!sub;
+
+
+        if(!has){
+
+            text.innerHTML=
+                "<strong>❌ Not Submitted</strong>" +
+                "<br>" +
+                "<span class='small-text'>" +
+                "You have not submitted your answer sheet yet." +
+                "</span>";
+
+
+            area.classList.remove(
+                "hidden"
+            );
+
+
+            $("submitBtn")
+                .classList.remove(
+                    "hidden"
+                );
+
+
+            $("editSubmitBtn")
+                .classList.add(
+                    "hidden"
+                );
+
+
+            $("cancelEditBtn")
+                .classList.add(
+                    "hidden"
+                );
+
+
+            return;
+
+        }
+
+
+        existingSubmission=
+            sub;
+
+
+        const count=
+            Number(
+                getValue(
+                    existingSubmission,
+                    [
+                        "editCount",
+                        "Edit Count",
+                        "edit_count",
+                        "EditCount"
+                    ]
+                )
+            ) || 0;
+
+
+        const status=
+            getValue(
+                existingSubmission,
+                [
+                    "status",
+                    "Status"
+                ]
+            );
+
+
+        box.className=
+            "status-box status-submitted";
+
+
+        area.classList.add(
+            "hidden"
+        );
+
+
+        $("submitBtn")
+            .classList.add(
+                "hidden"
+            );
+
+
+        $("editSubmitBtn")
+            .classList.add(
+                "hidden"
+            );
+
+
+        $("cancelEditBtn")
+            .classList.add(
+                "hidden"
+            );
+
+
+        text.innerHTML=
+
+            "<strong>✅ Submitted</strong>" +
+
+            "<br>" +
+
+            "<span class='small-text'>" +
+
+            "Your answer sheet has been submitted successfully." +
+
+            "</span>" +
+
+            "<br>" +
+
+            "<span class='small-text'>" +
+
+            "<strong>✏️ Edit: " +
+
+            (
+                count<1
+                    ? "1 time left"
+                    : "0 times left"
+            ) +
+
+            "</strong>" +
+
+            "</span>" +
+
+            (
+
+                status
+
+                    ?
+
+                    "<br><span class='small-text'>" +
+                    "<strong>Status:</strong> " +
+                    escapeHtml(status) +
+                    "</span>"
+
+                    :
+
+                    ""
+
+            );
+
+
+        if(count<1){
+
+            edit.classList.remove(
+                "hidden"
+            );
+
+        }
+
+
+    }catch(e){
+
+        console.error(e);
+
+        text.textContent=
+            "Unable to check submission status: " +
+            (
+                e.message ||
+                "Unknown error"
+            );
+
+    }
+
+}
+
+
+/* =========================================================
+   RESET SUBMISSION UI
+========================================================= */
+
+function resetSubmissionUI(){
+
+    editingSubmission=false;
+
+    existingSubmission=null;
+
+    selectedFiles=[];
+
+
+    [
+        "cameraInput",
+        "fileInput"
+    ].forEach(
+        id=>{
+
+            if($(id)){
+
+                $(id).value="";
+
+            }
+
+        }
+    );
+
+
+    $("previewGrid").innerHTML="";
+
+    $("progressContainer").style.display=
+        "none";
+
+    $("progressBar").style.width=
+        "0%";
+
+    $("progressText").textContent=
+        "Preparing submission...";
+
+
+    $("editModeBanner")
+        .classList.add(
+            "hidden"
+        );
+
+
+    $("submissionArea")
+        .classList.add(
+            "hidden"
+        );
+
+
+    $("submitBtn")
+        .classList.remove(
+            "hidden"
+        );
+
+
+    $("editBtn")
+        .classList.add(
+            "hidden"
+        );
+
+
+    $("editSubmitBtn")
+        .classList.add(
+            "hidden"
+        );
+
+
+    $("cancelEditBtn")
+        .classList.add(
+            "hidden"
+        );
+
+
+    clearSubmissionMessage();
+
+}
+
+
+/* =========================================================
+   CAMERA
+========================================================= */
+
+function handleCameraFiles(){
+
+    let i=
+        $("cameraInput");
+
+
+    if(
+        i.files &&
+        i.files.length
+    ){
+
+        addSelectedFiles(
+            Array.from(
+                i.files
+            )
+        );
+
+    }
+
+
+    i.value="";
+
+}
+
+
+/* =========================================================
+   FILE
+========================================================= */
+
+function handleFileFiles(){
+
+    let i=
+        $("fileInput");
+
+
+    if(
+        i.files &&
+        i.files.length
+    ){
+
+        addSelectedFiles(
+            Array.from(
+                i.files
+            )
+        );
+
+    }
+
+
+    i.value="";
+
+}
+
+
+/* =========================================================
+   ADD FILES
+========================================================= */
+
+function addSelectedFiles(files){
+
+    files.forEach(
+        f=>{
+
+            if(!f){
+
+                return;
+
+            }
+
+
+            if(
+                f.type &&
+                !f.type.startsWith(
+                    "image/"
+                )
+            ){
+
+                showSubmissionMessage(
+                    "Only image files are allowed.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            if(
+                selectedFiles.length<20
+            ){
+
+                selectedFiles.push(f);
+
+            }
+
+        }
+    );
+
+
+    previewSelectedFiles();
+
+}
+
+
+/* =========================================================
+   PREVIEW
+========================================================= */
+
+function previewSelectedFiles(){
+
+    const p=
+        $("previewGrid");
+
+
+    p.innerHTML="";
+
+
+    selectedFiles.forEach(
+        (file,i)=>{
+
+            let r=
+                new FileReader();
+
+
+            r.onload=
+                e=>{
+
+                    let item=
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    let img=
+                        document.createElement(
+                            "img"
+                        );
+
+
+                    let n=
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    item.className=
+                        "preview-item";
+
+
+                    img.src=
+                        e.target.result;
+
+
+                    img.alt=
+                        "Answer page " +
+                        (i+1);
+
+
+                    n.className=
+                        "preview-number";
+
+
+                    n.textContent=
+                        "Page " +
+                        (i+1);
+
+
+                    item.appendChild(img);
+
+                    item.appendChild(n);
+
+                    p.appendChild(item);
+
+                };
+
+
+            r.readAsDataURL(file);
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   PREPARE PHOTOS
+   IMPORTANT:
+   Code.gs expects photo.base64
+========================================================= */
+
+async function preparePhotos(){
+
+    const photos=[];
+
+
+    for(
+        let i=0;
+        i<selectedFiles.length;
+        i++
+    ){
+
+        updateProgress(
+            Math.round(
+                (
+                    i /
+                    selectedFiles.length
+                ) * 80
+            ),
+            "Preparing photo " +
+            (i+1) +
+            " of " +
+            selectedFiles.length +
+            "..."
+        );
+
+
+        const file=
+            selectedFiles[i];
+
+
+        const base64=
+            await fileToBase64(
+                file
+            );
+
+
+        photos.push({
+
+            fileName:
+                file.name ||
+                (
+                    "answer-page-" +
+                    (i+1) +
+                    ".jpg"
+                ),
+
+            /*
+             * VERY IMPORTANT
+             * Code.gs expects:
+             * photo.base64
+             */
+            base64:
+                base64,
+
+            mimeType:
+                file.type ||
+                "image/jpeg"
+
+        });
+
+    }
+
+
+    return photos;
+
+}
+
+
+/* =========================================================
+   FIRST SUBMISSION
+========================================================= */
+
+async function submitAnswerSheet(){
+
+    if(!selectedPaper){
+
+        return showSubmissionMessage(
+            "Please select a question paper first.",
+            "error"
+        );
+
+    }
+
+
+    if(!selectedFiles.length){
+
+        return showSubmissionMessage(
+            "Please take photos using 📷 Camera or choose photos using 📁 File.",
+            "error"
+        );
+
+    }
+
+
+    if(
+        selectedFiles.length>20
+    ){
+
+        return showSubmissionMessage(
+            "Maximum 20 photos are allowed.",
+            "error"
+        );
+
+    }
+
+
+    const b=
+        $("submitBtn");
+
+
+    b.disabled=true;
+
+
+    $("progressContainer").style.display=
+        "block";
+
+
+    clearSubmissionMessage();
+
+
+    try{
+
+        const photos=
+            await preparePhotos();
+
+
+        const valid=
+            photos.filter(
+                p=>
+                    p &&
+                    p.base64 &&
+                    String(
+                        p.base64
+                    ).trim()!==""
+            );
+
+
+        if(!valid.length){
+
+            throw new Error(
+                "No valid photos could be prepared."
+            );
+
+        }
+
+
+        updateProgress(
+            85,
+            "Submitting answer sheet..."
+        );
+
+
+        const r=
+            await api(
+                "saveSubmission",
+                {
+                    studentId,
+                    studentName,
+                    paperId:
+                        getPaperId(
+                            selectedPaper
+                        ),
+                    photos:
+                        valid
+                }
+            );
+
+
+        if(
+            r.success===false
+        ){
+
+            throw new Error(
+                r.message ||
+                "Submission failed."
+            );
+
+        }
+
+
+        updateProgress(
+            100,
+            "Submission completed."
+        );
+
+
+        selectedFiles=[];
+
+        $("previewGrid").innerHTML="";
+
+
+        showSubmissionMessage(
+            r.message ||
+            "Answer sheet submitted successfully.",
+            "success"
+        );
+
+
+        await loadSubmissionStatus();
+
+        await updateSubmissionCount();
+
+
+    }catch(e){
+
+        console.error(e);
+
+
+        showSubmissionMessage(
+            "Submission failed: " +
+            (
+                e.message ||
+                "Unknown error"
+            ),
+            "error"
+        );
+
+
+        updateProgress(
+            0,
+            "Submission failed."
+        );
+
+
+    }finally{
+
+        b.disabled=false;
+
+    }
+
+}
+
+
+/* =========================================================
+   START EDIT
+========================================================= */
+
+function startEditMode(){
+
+    if(!selectedPaper){
+
+        return showSubmissionMessage(
+            "Please select a question paper first.",
+            "error"
+        );
+
+    }
+
+
+    if(!existingSubmission){
+
+        return showSubmissionMessage(
+            "Existing submission could not be found.",
+            "error"
+        );
+
+    }
+
+
+    const count=
+        Number(
+            getValue(
+                existingSubmission,
+                [
+                    "editCount",
+                    "Edit Count",
+                    "edit_count",
+                    "EditCount"
+                ]
+            )
+        ) || 0;
+
+
+    if(count>=1){
+
+        return showSubmissionMessage(
+            "Edit opportunity already used. No more edits are allowed.",
+            "error"
+        );
+
+    }
+
+
+    editingSubmission=true;
+
+    selectedFiles=[];
+
+
+    $("cameraInput").value="";
+
+    $("fileInput").value="";
+
+    $("previewGrid").innerHTML="";
+
+
+    $("submissionArea")
+        .classList.remove(
+            "hidden"
+        );
+
+
+    $("editModeBanner")
+        .classList.remove(
+            "hidden"
+        );
+
+
+    $("submitBtn")
+        .classList.add(
+            "hidden"
+        );
+
+
+    $("editBtn")
+        .classList.add(
+            "hidden"
+        );
+
+
+    $("editSubmitBtn")
+        .classList.remove(
+            "hidden"
+        );
+
+
+    $("cancelEditBtn")
+        .classList.remove(
+            "hidden"
+        );
+
+
+    $("progressContainer").style.display=
+        "none";
+
+
+    showSubmissionMessage(
+        "✏️ Edit mode enabled. Upload your new answer-sheet photos using 📷 Camera or 📁 File.",
+        "info"
+    );
+
+
+    setTimeout(
+        ()=>
+            $("submissionArea")
+            .scrollIntoView({
+                behavior:"smooth",
+                block:"start"
+            }),
+        100
+    );
+
+}
+
+
+/* =========================================================
+   CANCEL EDIT
+========================================================= */
+
+function cancelEditMode(){
+
+    editingSubmission=false;
+
+    selectedFiles=[];
+
+
+    $("cameraInput").value="";
+
+    $("fileInput").value="";
+
+    $("previewGrid").innerHTML="";
+
+
+    $("submissionArea")
+        .classList.add(
+            "hidden"
+        );
+
+
+    $("editModeBanner")
+        .classList.add(
+            "hidden"
+        );
+
+
+    $("editSubmitBtn")
+        .classList.add(
+            "hidden"
+        );
+
+
+    $("cancelEditBtn")
+        .classList.add(
+            "hidden"
+        );
+
+
+    clearSubmissionMessage();
+
+
+    loadSubmissionStatus();
+
+}
+
+
+/* =========================================================
+   EDIT SUBMISSION
+========================================================= */
+
+async function editAnswerSheet(){
+
+    if(!selectedPaper){
+
+        return showSubmissionMessage(
+            "Please select a question paper.",
+            "error"
+        );
+
+    }
+
+
+    if(!editingSubmission){
+
+        return showSubmissionMessage(
+            "Edit mode is not active.",
+            "error"
+        );
+
+    }
+
+
+    if(!existingSubmission){
+
+        return showSubmissionMessage(
+            "Existing submission could not be found.",
+            "error"
+        );
+
+    }
+
+
+    const count=
+        Number(
+            getValue(
+                existingSubmission,
+                [
+                    "editCount",
+                    "Edit Count",
+                    "edit_count",
+                    "EditCount"
+                ]
+            )
+        ) || 0;
+
+
+    if(count>=1){
+
+        showSubmissionMessage(
+            "Edit opportunity already used. No more edits are allowed.",
+            "error"
+        );
+
+        editingSubmission=false;
+
+        return;
+
+    }
+
+
+    if(!selectedFiles.length){
+
+        return showSubmissionMessage(
+            "Please upload the new answer-sheet photos.",
+            "error"
+        );
+
+    }
+
+
+    if(
+        selectedFiles.length>20
+    ){
+
+        return showSubmissionMessage(
+            "Maximum 20 photos are allowed.",
+            "error"
+        );
+
+    }
+
+
+    const b=
+        $("editSubmitBtn");
+
+
+    b.disabled=true;
+
+
+    $("progressContainer").style.display=
+        "block";
+
+
+    clearSubmissionMessage();
+
+
+    try{
+
+        const photos=
+            await preparePhotos();
+
+
+        const valid=
+            photos.filter(
+                p=>
+                    p &&
+                    p.base64 &&
+                    String(
+                        p.base64
+                    ).trim()!==""
+            );
+
+
+        if(!valid.length){
+
+            throw new Error(
+                "No valid photos could be prepared."
+            );
+
+        }
+
+
+        updateProgress(
+            85,
+            "Updating answer sheet..."
+        );
+
+
+        const r=
+            await api(
+                "editSubmission",
+                {
+                    studentId,
+                    studentName,
+                    paperId:
+                        getPaperId(
+                            selectedPaper
+                        ),
+                    photos:
+                        valid
+                }
+            );
+
+
+        if(
+            r.success===false
+        ){
+
+            throw new Error(
+                r.message ||
+                "Edit submission failed."
+            );
+
+        }
+
+
+        updateProgress(
+            100,
+            "Submission updated."
+        );
+
+
+        selectedFiles=[];
+
+        editingSubmission=false;
+
+
+        $("previewGrid").innerHTML="";
+
+
+        $("editModeBanner")
+            .classList.add(
+                "hidden"
+            );
+
+
+        $("editSubmitBtn")
+            .classList.add(
+                "hidden"
+            );
+
+
+        $("cancelEditBtn")
+            .classList.add(
+                "hidden"
+            );
+
+
+        showSubmissionMessage(
+            r.message ||
+            "Answer sheet updated successfully.",
+            "success"
+        );
+
+
+        await loadSubmissionStatus();
+
+        await updateSubmissionCount();
+
+
+    }catch(e){
+
+        console.error(e);
+
+
+        showSubmissionMessage(
+            "Update failed: " +
+            (
+                e.message ||
+                "Unknown error"
+            ),
+            "error"
+        );
+
+
+    }finally{
+
+        b.disabled=false;
+
+    }
+
+}
+
+
+/* =========================================================
+   FILE TO BASE64
+========================================================= */
+
+function fileToBase64(file){
+
+    return new Promise(
+        (resolve,reject)=>{
+
+            const r=
+                new FileReader();
+
+
+            r.onload=
+                ()=>{
+                    let s=
+                        String(
+                            r.result || ""
+                        );
+
+
+                    let i=
+                        s.indexOf(",");
+
+
+                    if(i!==-1){
+
+                        s=
+                            s.substring(
+                                i+1
+                            );
+
+                    }
+
+
+                    s=s.trim();
+
+
+                    if(!s){
+
+                        return reject(
+                            new Error(
+                                "Empty image data: " +
+                                (
+                                    file.name ||
+                                    "photo"
+                                )
+                            )
+                        );
+
+                    }
+
+
+                    resolve(s);
+
+                };
+
+
+            r.onerror=
+                ()=>
+                    reject(
+                        new Error(
+                            "Unable to read file: " +
+                            (
+                                file.name ||
+                                "photo"
+                            )
+                        )
+                    );
+
+
+            r.readAsDataURL(file);
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   PROGRESS
+========================================================= */
+
+function updateProgress(
+    percent,
+    text
+){
+
+    $("progressBar")
+        .style.width=
+        Math.max(
+            0,
+            Math.min(
+                100,
+                percent
+            )
+        ) + "%";
+
+
+    $("progressText")
+        .textContent=
+        text || "";
+
+}
+
+
+/* =========================================================
+   RESULTS
+========================================================= */
+
+async function loadResults(){
+
+    const l=
+        $("resultsLoading");
+
+
+    try{
+
+        const r=
+            await api(
+                "getResults",
+                {
+                    studentId
+                }
+            );
+
+
+        results=
+            r.results ||
+            r.records ||
+            r.data ||
+            r.resultsData ||
+            [];
+
+
+        if(
+            !Array.isArray(results)
+        ){
+
+            results=[];
+
+        }
+
+
+        results=
+            results.filter(
+                x=>{
+
+                    let id=
+                        getValue(
+                            x,
+                            [
+                                "studentId",
+                                "studentID",
+                                "Student ID",
+                                "StudentID"
+                            ]
+                        );
+
+
+                    return id
+
+                        ?
+
+                        normalize(id)===
+                        normalize(studentId)
+
+                        :
+
+                        true;
+
+                }
+            );
+
+
+        $("resultCount").textContent=
+            results.length;
+
+
+        renderResults();
+
+
+    }catch(e){
+
+        results=[];
+
+        $("resultCount").textContent=
+            "0";
+
+
+        l.textContent=
+            "No results available.";
+
+
+        renderResults();
+
+    }
+
+}
+
+
+/* =========================================================
+   RENDER RESULTS
+========================================================= */
+
+function renderResults(){
+
+    const l=
+        $("resultsLoading");
+
+    const t=
+        $("resultsTable");
+
+    const b=
+        $("resultsBody");
+
+
+    b.innerHTML="";
+
+
+    if(!results.length){
+
+        l.style.display=
+            "block";
+
+
+        l.textContent=
+            "🏆 No results available.";
+
+
+        t.style.display=
+            "none";
+
+
+        return;
+
+    }
+
+
+    l.style.display=
+        "none";
+
+
+    t.style.display=
+        "table";
+
+
+    results.forEach(
+        (r,i)=>{
+
+            let subject=
+                getDeepFlexibleValue(
+                    r,
+                    [
+                        "subject",
+                        "Subject",
+                        "subjectName",
+                        "Subject Name",
+                        "SubjectName"
+                    ]
+                );
+
+
+            let paper=
+                getDeepFlexibleValue(
+                    r,
+                    [
+                        "paper",
+                        "Paper",
+                        "title",
+                        "Title",
+                        "paperTitle",
+                        "Paper Title",
+                        "paper_name",
+                        "Paper Name"
+                    ]
+                );
+
+
+            let marks=
+                getDeepFlexibleValue(
+                    r,
+                    [
+                        "marks",
+                        "Marks",
+                        "marksObtained",
+                        "Marks Obtained",
+                        "marks_obtained",
+                        "score",
+                        "Score"
+                    ]
+                );
+
+
+            let total=
+                getDeepFlexibleValue(
+                    r,
+                    [
+                        "total",
+                        "Total",
+                        "totalMarks",
+                        "Total Marks",
+                        "total_marks",
+                        "maximumMarks",
+                        "Maximum Marks"
+                    ]
+                );
+
+
+            let percentage=
+                getDeepFlexibleValue(
+                    r,
+                    [
+                        "percentage",
+                        "Percentage",
+                        "%",
+                        "percent"
+                    ]
+                );
+
+
+            let rv=
+                getDeepFlexibleValue(
+                    r,
+                    [
+                        "result",
+                        "Result",
+                        "status",
+                        "Status"
+                    ]
+                );
+
+
+            let remarks=
+                getDeepFlexibleValue(
+                    r,
+                    [
+                        "remarks",
+                        "Remarks",
+                        "remark",
+                        "Remark",
+                        "comments",
+                        "Comments"
+                    ]
+                );
+
+
+            let pid=
+                getValue(
+                    r,
+                    [
+                        "paperId",
+                        "paperID",
+                        "Paper ID",
+                        "PaperID",
+                        "paper_id"
+                    ]
+                );
+
+
+            if(
+                pid &&
+                (!subject || !paper)
+            ){
+
+                let rp=
+                    allPapers.find(
+                        p=>
+                            normalize(
+                                getPaperId(p)
+                            )===
+                            normalize(pid)
+                    );
+
+
+                if(rp){
+
+                    if(!subject){
+
+                        subject=
+                            getPaperSubjectName(
+                                rp
+                            );
+
+                    }
+
+
+                    if(!paper){
+
+                        paper=
+                            getPaperTitle(
+                                rp
+                            );
+
+                    }
+
+                }
+
+            }
+
+
+            let row=
+                document.createElement(
+                    "tr"
+                );
+
+
+            row.innerHTML=
+
+                "<td>" +
+                (i+1) +
+                "</td>" +
+
+                "<td>" +
+                escapeHtml(
+                    subject || "-"
+                ) +
+                "</td>" +
+
+                "<td>" +
+                escapeHtml(
+                    paper || "-"
+                ) +
+                "</td>" +
+
+                "<td>" +
+                escapeHtml(
+                    marks || "-"
+                ) +
+                "</td>" +
+
+                "<td>" +
+                escapeHtml(
+                    total || "-"
+                ) +
+                "</td>" +
+
+                "<td>" +
+                escapeHtml(
+                    percentage || "-"
+                ) +
+                "</td>" +
+
+                "<td>" +
+                getStatusBadge(rv) +
+                "</td>" +
+
+                "<td>" +
+                escapeHtml(
+                    remarks || "-"
+                ) +
+                "</td>";
+
+
+            b.appendChild(row);
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   SUBMISSION COUNT
+========================================================= */
+
+async function updateSubmissionCount(){
+
+    if(!papers.length){
+
+        $("submissionCount")
+            .textContent="0";
+
+        return;
+
+    }
+
+
+    try{
+
+        const r=
+            await api(
+                "getSubmissions",
+                {
+                    studentId
+                }
+            );
+
+
+        const list=
+            r.submissions ||
+            r.records ||
+            r.data ||
+            r.results ||
+            [];
+
+
+        const arr=
+            Array.isArray(list)
+                ? list
+                : [];
+
+
+        const mine=
+            arr.filter(
+                x=>
+                    normalize(
+                        getValue(
+                            x,
+                            [
+                                "studentId",
+                                "studentID",
+                                "Student ID",
+                                "StudentID"
+                            ]
+                        )
+                    )===
+                    normalize(studentId)
+            );
+
+
+        const paperIds=
+            new Set(
+                papers.map(
+                    p=>
+                        normalize(
+                            getPaperId(p)
+                        )
+                )
+            );
+
+
+        const count=
+            mine.filter(
+                x=>
+                    paperIds.has(
+                        normalize(
+                            getValue(
+                                x,
+                                [
+                                    "paperId",
+                                    "paperID",
+                                    "Paper ID",
+                                    "PaperID"
+                                ]
+                            )
+                        )
+                    )
+            ).length;
+
+
+        $("submissionCount")
+            .textContent=count;
+
+
+    }catch(e){
+
+        $("submissionCount")
+            .textContent="0";
+
+    }
+
+}
+
+
+/* =========================================================
+   RESULT BADGE
+========================================================= */
+
+function getStatusBadge(s){
+
+    const v=
+        String(
+            s || "-"
+        );
+
+
+    const l=
+        v.toLowerCase();
+
+
+    let c=
+        "badge-blue";
+
+
+    if(
+        l.includes("pass") ||
+        l.includes("complete") ||
+        l.includes("approved") ||
+        l.includes("published")
+    ){
+
+        c=
+            "badge-green";
+
+    }
+
+    else if(
+        l.includes("fail") ||
+        l.includes("reject")
+    ){
+
+        c=
+            "badge-red";
+
+    }
+
+    else if(
+        l.includes("pending") ||
+        l.includes("process")
+    ){
+
+        c=
+            "badge-yellow";
+
+    }
+
+
+    return (
+
+        "<span class='badge " +
+        c +
+        "'>" +
+        escapeHtml(v) +
+        "</span>"
+
+    );
+
+}
+
+
+/* =========================================================
+   SUBJECT HELPERS
+========================================================= */
+
+function getSubjectId(s){
+
+    return getValue(
+        s,
+        [
+            "subjectId",
+            "subjectID",
+            "Subject ID",
+            "SubjectID",
+            "subject_id",
+            "id",
+            "ID"
+        ]
+    );
+
+}
+
+
+function getSubjectName(s){
+
+    return correctBusinessStudies(
+        getDeepFlexibleValue(
+            s,
+            [
+                "subjectName",
+                "Subject Name",
+                "SubjectName",
+                "subject_name",
+                "subject",
+                "Subject",
+                "name",
+                "Name",
+                "title",
+                "Title"
+            ]
+        )
+    );
+
+}
+
+
+function getSubjectCode(s){
+
+    return getDeepFlexibleValue(
+        s,
+        [
+            "subjectCode",
+            "Subject Code",
+            "SubjectCode",
+            "subject_code",
+            "code",
+            "Code"
+        ]
+    );
+
+}
+
+
+/* =========================================================
+   BUSINESS STUDIES SPELLING
+========================================================= */
+
+function correctBusinessStudies(v){
+
+    return normalize(v)==="buisness studies"
+
+        ?
+
+        "Business Studies"
+
+        :
+
+        v;
+
+}
+
+
+/* =========================================================
+   FLEXIBLE DATA FUNCTIONS
+========================================================= */
+
+function getDeepFlexibleValue(
+    o,
+    keys
+){
+
+    if(
+        o===null ||
+        o===undefined
+    ){
+
+        return "";
+
+    }
+
+
+    if(
+        typeof o!=="object"
+    ){
+
+        return String(o).trim();
+
+    }
+
+
+    let d=
+        getFlexibleValue(
+            o,
+            keys
+        );
+
+
+    if(d!==""){
+
+        return d;
+
+    }
+
+
+    const ns=[
+        "subject",
+        "Subject",
+        "exam",
+        "Exam",
+        "schedule",
+        "Schedule",
+        "details",
+        "Details",
+        "metadata",
+        "Metadata",
+        "paper",
+        "Paper",
+        "questionPaper",
+        "Question Paper",
+        "result",
+        "Result"
+    ];
+
+
+    for(
+        const n of ns
+    ){
+
+        const x=
+            o[n];
+
+
+        if(
+            x &&
+            typeof x==="object" &&
+            !Array.isArray(x)
+        ){
+
+            let v=
+                getFlexibleValue(
+                    x,
+                    keys
+                );
+
+
+            if(v!==""){
+
+                return v;
+
+            }
+
+        }
+
+    }
+
+
+    return "";
+
+}
+
+
+/* =========================================================
+   FLEXIBLE VALUE
+========================================================= */
+
+function getFlexibleValue(
+    o,
+    keys
+){
+
+    if(
+        !o ||
+        typeof o!=="object"
+    ){
+
+        return "";
+
+    }
+
+
+    for(
+        const k of keys
+    ){
+
+        if(
+            Object.prototype.hasOwnProperty.call(
+                o,
+                k
+            )
+        ){
+
+            const v=
+                o[k];
+
+
+            if(
+                v!==null &&
+                v!==undefined &&
+                typeof v!=="object" &&
+                String(v).trim()!==""
+            ){
+
+                return String(v).trim();
+
+            }
+
+        }
+
+    }
+
+
+    const clean=
+        v=>
+            String(v || "")
+            .toLowerCase()
+            .replace(
+                /[\s_\-]/g,
+                ""
+            );
+
+
+    const oks=
+        Object.keys(o);
+
+
+    for(
+        const k of keys
+    ){
+
+        const w=
+            clean(k);
+
+
+        for(
+            const a of oks
+        ){
+
+            if(
+                clean(a)===w
+            ){
+
+                const v=
+                    o[a];
+
+
+                if(
+                    v!==null &&
+                    v!==undefined &&
+                    typeof v!=="object" &&
+                    String(v).trim()!==""
+                ){
+
+                    return String(v).trim();
+
+                }
+
+            }
+
+        }
+
+    }
+
+
+    return "";
+
+}
+
+
+/* =========================================================
+   VALUE
+========================================================= */
+
+function getValue(
+    o,
+    keys
+){
+
+    return getFlexibleValue(
+        o,
+        keys
+    );
+
+}
+
+
+/* =========================================================
+   NORMALIZE
+========================================================= */
+
+function normalize(v){
+
+    return String(
+        v || ""
+    )
+    .trim()
+    .toLowerCase();
+
+}
+
+
+/* =========================================================
+   DATE TIME
+========================================================= */
+
+function formatDateTime(v){
+
+    if(
+        v===null ||
+        v===undefined ||
+        v===""
+    ){
+
+        return "-";
+
+    }
+
+
+    const s=
+        String(v).trim();
+
+
+    if(!s){
+
+        return "-";
+
+    }
+
+
+    if(
+        /^\d{1,2}\/\d{1,2}\/\d{4}\s+\d{1,2}:\d{2}/
+        .test(s)
+    ){
+
+        return s;
+
+    }
+
+
+    if(
+        /^\d{4}-\d{2}-\d{2}$/
+        .test(s)
+    ){
+
+        return formatDate(s);
+
+    }
+
+
+    if(
+        /^\d{1,2}:\d{2}(:\d{2})?\s*(am|pm)?$/i
+        .test(s)
+    ){
+
+        return s;
+
+    }
+
+
+    let d=
+        new Date(v);
+
+
+    if(
+        !isNaN(
+            d.getTime()
+        )
+    ){
+
+        const date=
+            d.toLocaleDateString(
+                "en-IN",
+                {
+                    day:"2-digit",
+                    month:"2-digit",
+                    year:"numeric"
+                }
+            );
+
+
+        const time=
+            d.toLocaleTimeString(
+                "en-IN",
+                {
+                    hour:"numeric",
+                    minute:"2-digit",
+                    hour12:true
+                }
+            );
+
+
+        return (
+            date +
+            " " +
+            time
+        );
+
+    }
+
+
+    return s;
+
+}
+
+
+/* =========================================================
+   DATE
+========================================================= */
+
+function formatDate(v){
+
+    const s=
+        String(v).trim();
+
+
+    const m=
+        s.match(
+            /^(\d{4})-(\d{2})-(\d{2})$/
+        );
+
+
+    if(m){
+
+        return (
+            m[3] +
+            "/" +
+            m[2] +
+            "/" +
+            m[1]
+        );
+
+    }
+
+
+    const d=
+        new Date(v);
+
+
+    return isNaN(
+        d.getTime()
+    )
+
+        ?
+
+        s
+
+        :
+
+        d.toLocaleDateString(
+            "en-IN",
+            {
+                day:"2-digit",
+                month:"2-digit",
+                year:"numeric"
+            }
+        );
+
+}
+
+
+/* =========================================================
+   ESCAPE HTML
+========================================================= */
+
+function escapeHtml(v){
+
+    return String(
+        v===null ||
+        v===undefined
+            ? ""
+            : v
+    )
+    .replace(
+        /&/g,
+        "&amp;"
+    )
+    .replace(
+        /</g,
+        "&lt;"
+    )
+    .replace(
+        />/g,
+        "&gt;"
+    )
+    .replace(
+        /"/g,
+        "&quot;"
+    )
+    .replace(
+        /'/g,
+        "&#039;"
+    );
+
+}
+
+
+/* =========================================================
+   SHORT DOCUMENT FUNCTION
+========================================================= */
+
+function $(id){
+
+    return document.getElementById(id);
+
+}
+
+
+/* =========================================================
+   GLOBAL MESSAGE
+========================================================= */
+
+function showGlobalMessage(
+    m,
+    type
+){
+
+    const b=
+        $("globalMessage");
+
+
+    b.textContent=
+        m || "";
+
+
+    b.className=
+        "message " +
+        (
+            type ||
+            "info"
+        );
+
+}
+
+
+/* =========================================================
+   SUBMISSION MESSAGE
+========================================================= */
+
+function showSubmissionMessage(
+    m,
+    type
+){
+
+    const b=
+        $("submissionMessage");
+
+
+    b.textContent=
+        m || "";
+
+
+    b.className=
+        "message " +
+        (
+            type ||
+            "info"
+        );
+
+}
+
+
+/* =========================================================
+   CLEAR SUBMISSION MESSAGE
+========================================================= */
+
+function clearSubmissionMessage(){
+
+    $("submissionMessage")
+        .textContent="";
+
+
+    $("submissionMessage")
+        .className="message";
+
+}
+
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+function logout(){
+
+    try{
+
+        [
+            "studentSession",
+            "studentId",
+            "studentID",
+            "studentName"
+        ]
+        .forEach(
+            k=>
+                sessionStorage.removeItem(k)
+        );
+
+    }catch(e){}
+
+
+    try{
+
+        [
+            "studentSession",
+            "studentId",
+            "studentID",
+            "studentName"
+        ]
+        .forEach(
+            k=>
+                localStorage.removeItem(k)
+        );
+
+    }catch(e){}
+
+
+    location.href=
+        "index.html";
+
+}
+
+</script>
+
+</body>
+</html>
