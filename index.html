@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Online Examination Portal</title>
+
+<style>
+
+/* =========================================================
+   BASIC
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eef6ff 0%,
+            #f8fbff 48%,
+            #eef9f1 100%
+        );
+
+    color: #1f2937;
+
+    overflow-x: hidden;
+
+    position: relative;
+}
+
+
+/* =========================================================
+   EDUCATION BACKGROUND
+========================================================= */
+
+.education-bg {
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    z-index: 0;
+}
+
+.edu {
+
+    position: absolute;
+
+    opacity: 0.08;
+
+    color: #1565c0;
+
+    user-select: none;
+
+    font-weight: bold;
+}
+
+.edu1 {
+    top: 5%;
+    left: 4%;
+    font-size: 72px;
+}
+
+.edu2 {
+    top: 14%;
+    right: 6%;
+    font-size: 68px;
+}
+
+.edu3 {
+    bottom: 10%;
+    left: 6%;
+    font-size: 68px;
+}
+
+.edu4 {
+    bottom: 7%;
+    right: 8%;
+    font-size: 78px;
+}
+
+.edu5 {
+    top: 44%;
+    left: 1%;
+    font-size: 48px;
+}
+
+.edu6 {
+    top: 48%;
+    right: 2%;
+    font-size: 52px;
+}
+
+.edu7 {
+    top: 2%;
+    left: 47%;
+    font-size: 42px;
+}
+
+.edu8 {
+    bottom: 2%;
+    left: 48%;
+    font-size: 45px;
+}
+
+
+/* =========================================================
+   MAIN CONTAINER
+========================================================= */
+
+.main-container {
+
+    width: 100%;
+
+    max-width: 1050px;
+
+    margin: 20px;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.header {
+
+    text-align: center;
+
+    margin-bottom: 24px;
+}
+
+.header-icon {
+
+    width: 78px;
+
+    height: 78px;
+
+    margin: 0 auto 12px;
+
+    border-radius: 22px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #1565c0,
+            #42a5f5
+        );
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 40px;
+
+    box-shadow:
+        0 12px 28px
+        rgba(21,101,192,0.25);
+}
+
+.header h1 {
+
+    margin: 0;
+
+    color: #12395b;
+
+    font-size: 30px;
+
+    font-weight: 800;
+}
+
+.header p {
+
+    margin: 8px 0 0;
+
+    color: #60758a;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   FEATURE STRIP
+========================================================= */
+
+.feature-strip {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 12px;
+
+    margin-bottom: 18px;
+}
+
+.feature {
+
+    background: rgba(255,255,255,0.92);
+
+    border: 1px solid #dce8f4;
+
+    border-radius: 14px;
+
+    padding: 13px;
+
+    text-align: center;
+
+    box-shadow:
+        0 5px 18px
+        rgba(30,80,120,0.06);
+}
+
+.feature-icon {
+
+    font-size: 22px;
+
+    margin-bottom: 5px;
+}
+
+.feature-title {
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    color: #285273;
+}
+
+
+/* =========================================================
+   LOGIN SELECTION
+========================================================= */
+
+.login-selection {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 18px;
+
+    margin-bottom: 20px;
+}
+
+.login-type {
+
+    background:
+        rgba(255,255,255,0.96);
+
+    border:
+        2px solid #dce7f1;
+
+    border-radius: 18px;
+
+    padding: 18px;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    transition:
+        transform .2s,
+        border-color .2s,
+        box-shadow .2s;
+
+    box-shadow:
+        0 7px 24px
+        rgba(30,70,110,0.07);
+}
+
+.login-type:hover {
+
+    transform:
+        translateY(-2px);
+
+    border-color:
+        #42a5f5;
+
+    box-shadow:
+        0 10px 28px
+        rgba(25,118,210,0.13);
+}
+
+.login-type.active {
+
+    border-color:
+        #1976d2;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eaf4ff,
+            #ffffff
+        );
+
+    box-shadow:
+        0 10px 28px
+        rgba(25,118,210,0.15);
+}
+
+.type-icon {
+
+    width: 58px;
+
+    height: 58px;
+
+    min-width: 58px;
+
+    border-radius: 16px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 29px;
+
+    background:
+        #eaf3ff;
+}
+
+.login-type h3 {
+
+    margin: 0 0 5px;
+
+    color: #173f62;
+
+    font-size: 18px;
+}
+
+.login-type p {
+
+    margin: 0;
+
+    color: #718294;
+
+    font-size: 12px;
+
+    line-height: 1.45;
+}
+
+
+/* =========================================================
+   LOGIN CARD
+========================================================= */
+
+.login-card {
+
+    max-width: 500px;
+
+    margin: auto;
+
+    background:
+        rgba(255,255,255,0.98);
+
+    border-radius: 22px;
+
+    padding: 30px;
+
+    border:
+        1px solid #dce7f1;
+
+    box-shadow:
+        0 20px 60px
+        rgba(26,72,110,0.14);
+}
+
+
+/* =========================================================
+   LOGIN TITLE
+========================================================= */
+
+.login-title {
+
+    text-align: center;
+
+    margin-bottom: 24px;
+}
+
+.login-title .small-icon {
+
+    font-size: 25px;
+
+    margin-bottom: 6px;
+}
+
+.login-title h2 {
+
+    margin: 0;
+
+    color: #173f62;
+
+    font-size: 24px;
+}
+
+.login-title p {
+
+    margin: 7px 0 0;
+
+    color: #7a8997;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.form-group {
+
+    margin-bottom: 18px;
+}
+
+.form-group label {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #304b63;
+
+    font-size: 14px;
+
+    font-weight: bold;
+}
+
+.input-wrapper {
+
+    position: relative;
+}
+
+input[type="text"],
+input[type="password"] {
+
+    width: 100%;
+
+    height: 49px;
+
+    border:
+        1px solid #cbd9e6;
+
+    border-radius: 10px;
+
+    padding:
+        0 48px 0 14px;
+
+    font-size: 15px;
+
+    outline: none;
+
+    background:
+        #fbfdff;
+
+    color: #243b53;
+
+    transition: .2s;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+
+    border-color:
+        #1976d2;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(25,118,210,0.10);
+
+    background:
+        #ffffff;
+}
+
+
+/* =========================================================
+   PASSWORD BUTTON
+========================================================= */
+
+.password-toggle {
+
+    position: absolute;
+
+    right: 7px;
+
+    top: 7px;
+
+    width: 35px;
+
+    height: 35px;
+
+    border: none;
+
+    background:
+        transparent;
+
+    cursor: pointer;
+
+    font-size: 18px;
+
+    color: #607d8b;
+
+    border-radius: 7px;
+}
+
+.password-toggle:hover {
+
+    background:
+        #edf4fa;
+}
+
+
+/* =========================================================
+   LOGIN BUTTON
+========================================================= */
+
+.login-button {
+
+    width: 100%;
+
+    height: 51px;
+
+    border: none;
+
+    border-radius: 11px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #1565c0,
+            #1976d2
+        );
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 20px
+        rgba(13,71,161,0.22);
+
+    transition: .2s;
+}
+
+.login-button:hover {
+
+    transform:
+        translateY(-1px);
+
+    box-shadow:
+        0 11px 25px
+        rgba(13,71,161,0.27);
+}
+
+.login-button:disabled {
+
+    opacity: .65;
+
+    cursor:
+        not-allowed;
+
+    transform:
+        none;
+}
+
+
+/* =========================================================
+   MESSAGE
+========================================================= */
+
+.message {
+
+    display: none;
+
+    margin-top: 16px;
+
+    padding: 12px 14px;
+
+    border-radius: 9px;
+
+    font-size: 14px;
+
+    text-align: center;
+
+    line-height: 1.4;
+}
+
+.message.error {
+
+    display: block;
+
+    background:
+        #fff1f1;
+
+    color:
+        #b3261e;
+
+    border:
+        1px solid #ffcaca;
+}
+
+.message.success {
+
+    display: block;
+
+    background:
+        #effaf1;
+
+    color:
+        #217a31;
+
+    border:
+        1px solid #bce5c4;
+}
+
+.message.loading {
+
+    display: block;
+
+    background:
+        #eef6ff;
+
+    color:
+        #175a94;
+
+    border:
+        1px solid #c8e0f7;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer {
+
+    text-align: center;
+
+    margin-top: 20px;
+
+    color: #738496;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+}
+
+.footer strong {
+
+    color:
+        #315a7d;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    body {
+
+        align-items:
+            flex-start;
+
+        padding-top:
+            18px;
+    }
+
+    .main-container {
+
+        margin:
+            12px;
+    }
+
+    .header {
+
+        margin-bottom:
+            18px;
+    }
+
+    .header-icon {
+
+        width:
+            65px;
+
+        height:
+            65px;
+
+        font-size:
+            32px;
+
+        border-radius:
+            18px;
+    }
+
+    .header h1 {
+
+        font-size:
+            23px;
+    }
+
+    .header p {
+
+        font-size:
+            12px;
+    }
+
+    .feature-strip {
+
+        grid-template-columns:
+            repeat(3, 1fr);
+
+        gap:
+            7px;
+    }
+
+    .feature {
+
+        padding:
+            10px 5px;
+    }
+
+    .feature-icon {
+
+        font-size:
+            18px;
+    }
+
+    .feature-title {
+
+        font-size:
+            10px;
+    }
+
+    .login-selection {
+
+        grid-template-columns:
+            1fr;
+
+        gap:
+            10px;
+    }
+
+    .login-type {
+
+        padding:
+            14px;
+    }
+
+    .login-card {
+
+        padding:
+            24px 18px;
+
+        border-radius:
+            18px;
+    }
+
+    .login-title h2 {
+
+        font-size:
+            22px;
+    }
+
+    .edu1,
+    .edu2,
+    .edu3,
+    .edu4 {
+
+        font-size:
+            45px;
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     EDUCATION BACKGROUND
+===================================================== -->
+
+<div class="education-bg">
+
+    <div class="edu edu1">📚</div>
+
+    <div class="edu edu2">🎓</div>
+
+    <div class="edu edu3">✏️</div>
+
+    <div class="edu edu4">📖</div>
+
+    <div class="edu edu5">🔬</div>
+
+    <div class="edu edu6">📝</div>
+
+    <div class="edu edu7">🏫</div>
+
+    <div class="edu edu8">📐</div>
+
+</div>
+
+
+<div class="main-container">
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<div class="header">
+
+    <div class="header-icon">
+        🎓
+    </div>
+
+    <h1>
+        Online Examination Portal
+    </h1>
+
+    <p>
+        Secure • Simple • Digital Examination System
+    </p>
+
+</div>
+
+
+<!-- =====================================================
+     EDUCATION FEATURES
+===================================================== -->
+
+<div class="feature-strip">
+
+    <div class="feature">
+
+        <div class="feature-icon">
+            📚
+        </div>
+
+        <div class="feature-title">
+            Question Papers
+        </div>
+
+    </div>
+
+
+    <div class="feature">
+
+        <div class="feature-icon">
+            📝
+        </div>
+
+        <div class="feature-title">
+            Answer Submission
+        </div>
+
+    </div>
+
+
+    <div class="feature">
+
+        <div class="feature-icon">
+            🏆
+        </div>
+
+        <div class="feature-title">
+            Results
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     LOGIN SELECTION
+===================================================== -->
+
+<div class="login-selection">
+
+
+    <!-- STUDENT -->
+
+    <div
+        class="login-type active"
+        id="studentType"
+        onclick="selectLoginType('student')"
+    >
+
+        <div class="type-icon">
+            👨‍🎓
+        </div>
+
+        <div>
+
+            <h3>
+                Student Login
+            </h3>
+
+            <p>
+                Access assigned subjects, question papers, answer submission and results.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ADMIN -->
+
+    <div
+        class="login-type"
+        id="adminType"
+        onclick="selectLoginType('admin')"
+    >
+
+        <div class="type-icon">
+            👨‍💼
+        </div>
+
+        <div>
+
+            <h3>
+                Admin Login
+            </h3>
+
+            <p>
+                Manage students, subjects, question papers, submissions and results.
+            </p>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+<!-- =====================================================
+     LOGIN CARD
+===================================================== -->
+
+<div class="login-card">
+
+
+    <div class="login-title">
+
+        <div
+            class="small-icon"
+            id="loginIcon"
+        >
+            👨‍🎓
+        </div>
+
+        <h2 id="loginTitle">
+            Student Login
+        </h2>
+
+        <p id="loginSubtitle">
+            Enter your Student ID and password
+        </p>
+
+    </div>
+
+
+    <form
+        id="loginForm"
+        onsubmit="handleLogin(event)"
+    >
+
+
+        <!-- ID -->
+
+        <div class="form-group">
+
+            <label id="idLabel">
+                Student ID
+            </label>
+
+            <input
+                type="text"
+                id="loginId"
+                placeholder="Enter Student ID"
+                autocomplete="username"
+                required
+            >
+
+        </div>
+
+
+        <!-- PASSWORD -->
+
+        <div class="form-group">
+
+            <label>
+                Password
+            </label>
+
+            <div class="input-wrapper">
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="password-toggle"
+                    id="passwordToggle"
+                    onclick="togglePassword()"
+                    aria-label="Show password"
+                >
+                    👁️
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- LOGIN -->
+
+        <button
+            type="submit"
+            class="login-button"
+            id="loginButton"
+        >
+            🔐 Login
+        </button>
+
+
+    </form>
+
+
+    <div
+        id="message"
+        class="message"
+    ></div>
+
+
+</div>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<div class="footer">
+
+    <strong>
+        🎓 Online Examination Portal
+    </strong>
+
+    <br>
+
+    Education • Examination • Administration
+
+</div>
+
+
+</div>
+
+
+<script>
+
+
+/* =========================================================
+   APPS SCRIPT API
+========================================================= */
+
+const API_URL =
+"https://script.google.com/macros/s/AKfycbxdzpQvRDFD8aoVanwPostU_19pTIjy_ruHwsLZ8slCjox831OxRNWfH94oXSsV_5ctUA/exec";
+
+
+/* =========================================================
+   LOGIN TYPE
+========================================================= */
+
+let loginType = "student";
+
+
+/* =========================================================
+   SELECT LOGIN TYPE
+========================================================= */
+
+function selectLoginType(type) {
+
+    loginType = type;
+
+
+    const studentType =
+        document.getElementById(
+            "studentType"
+        );
+
+
+    const adminType =
+        document.getElementById(
+            "adminType"
+        );
+
+
+    const loginTitle =
+        document.getElementById(
+            "loginTitle"
+        );
+
+
+    const loginSubtitle =
+        document.getElementById(
+            "loginSubtitle"
+        );
+
+
+    const idLabel =
+        document.getElementById(
+            "idLabel"
+        );
+
+
+    const loginId =
+        document.getElementById(
+            "loginId"
+        );
+
+
+    const loginIcon =
+        document.getElementById(
+            "loginIcon"
+        );
+
+
+    const loginButton =
+        document.getElementById(
+            "loginButton"
+        );
+
+
+    hideMessage();
+
+
+    if (
+        type === "student"
+    ) {
+
+
+        studentType.classList.add(
+            "active"
+        );
+
+
+        adminType.classList.remove(
+            "active"
+        );
+
+
+        loginIcon.textContent =
+            "👨‍🎓";
+
+
+        loginTitle.textContent =
+            "Student Login";
+
+
+        loginSubtitle.textContent =
+            "Enter your Student ID and password";
+
+
+        idLabel.textContent =
+            "Student ID";
+
+
+        loginId.placeholder =
+            "Enter Student ID";
+
+
+        loginButton.textContent =
+            "🔐 Login";
+
+
+    } else {
+
+
+        adminType.classList.add(
+            "active"
+        );
+
+
+        studentType.classList.remove(
+            "active"
+        );
+
+
+        loginIcon.textContent =
+            "👨‍💼";
+
+
+        loginTitle.textContent =
+            "Admin Login";
+
+
+        loginSubtitle.textContent =
+            "Enter your Admin ID and password";
+
+
+        idLabel.textContent =
+            "Admin ID";
+
+
+        loginId.placeholder =
+            "Enter Admin ID";
+
+
+        loginButton.textContent =
+            "🔐 Login";
+
+    }
+
+
+    loginId.focus();
+
+}
+
+
+/* =========================================================
+   PASSWORD SHOW / HIDE
+========================================================= */
+
+function togglePassword() {
+
+    const password =
+        document.getElementById(
+            "loginPassword"
+        );
+
+
+    const toggle =
+        document.getElementById(
+            "passwordToggle"
+        );
+
+
+    if (
+        password.type ===
+        "password"
+    ) {
+
+        password.type =
+            "text";
+
+
+        toggle.textContent =
+            "🙈";
+
+
+        toggle.setAttribute(
+            "aria-label",
+            "Hide password"
+        );
+
+
+    } else {
+
+        password.type =
+            "password";
+
+
+        toggle.textContent =
+            "👁️";
+
+
+        toggle.setAttribute(
+            "aria-label",
+            "Show password"
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   MESSAGE
+========================================================= */
+
+function showMessage(
+    text,
+    type
+) {
+
+    const message =
+        document.getElementById(
+            "message"
+        );
+
+
+    message.className =
+        "message " + type;
+
+
+    message.textContent =
+        text;
+
+
+    message.style.display =
+        "block";
+
+}
+
+
+function hideMessage() {
+
+    const message =
+        document.getElementById(
+            "message"
+        );
+
+
+    message.className =
+        "message";
+
+
+    message.textContent =
+        "";
+
+
+    message.style.display =
+        "none";
+
+}
+
+
+/* =========================================================
+   READ SERVER RESPONSE
+========================================================= */
+
+async function readServerResponse(
+    response
+) {
+
+    const text =
+        await response.text();
+
+
+    console.log(
+        "Server HTTP status:",
+        response.status
+    );
+
+
+    console.log(
+        "Server response:",
+        text
+    );
+
+
+    if (
+        !response.ok
+    ) {
+
+        throw new Error(
+            "Server error (" +
+            response.status +
+            ")"
+        );
+
+    }
+
+
+    if (
+        !text ||
+        !text.trim()
+    ) {
+
+        throw new Error(
+            "Empty response from server."
+        );
+
+    }
+
+
+    try {
+
+        return JSON.parse(
+            text
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Invalid JSON:",
+            text
+        );
+
+
+        throw new Error(
+            "Invalid response from server."
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   SAVE STUDENT SESSION
+========================================================= */
+
+function saveStudentSession(
+    studentId,
+    studentName,
+    loginResponse
+) {
+
+
+    localStorage.setItem(
+        "studentId",
+        String(studentId)
+    );
+
+
+    localStorage.setItem(
+        "studentName",
+        String(
+            studentName ||
+            "Student"
+        )
+    );
+
+
+    sessionStorage.setItem(
+        "studentId",
+        String(studentId)
+    );
+
+
+    sessionStorage.setItem(
+        "studentName",
+        String(
+            studentName ||
+            "Student"
+        )
+    );
+
+
+    sessionStorage.setItem(
+        "examPortalRole",
+        "student"
+    );
+
+
+    try {
+
+        localStorage.setItem(
+            "student",
+            JSON.stringify(
+                loginResponse
+            )
+        );
+
+    } catch (error) {
+
+        console.warn(
+            "Could not save student object:",
+            error
+        );
+
+    }
+
+
+    try {
+
+        sessionStorage.setItem(
+            "student",
+            JSON.stringify(
+                loginResponse
+            )
+        );
+
+    } catch (error) {
+
+        console.warn(
+            "Could not save session student object:",
+            error
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   SAVE ADMIN SESSION
+========================================================= */
+
+function saveAdminSession(
+    adminId,
+    loginResponse
+) {
+
+
+    localStorage.setItem(
+        "adminId",
+        String(adminId)
+    );
+
+
+    localStorage.setItem(
+        "adminID",
+        String(adminId)
+    );
+
+
+    sessionStorage.setItem(
+        "adminId",
+        String(adminId)
+    );
+
+
+    sessionStorage.setItem(
+        "adminID",
+        String(adminId)
+    );
+
+
+    sessionStorage.setItem(
+        "examPortalRole",
+        "admin"
+    );
+
+
+    try {
+
+        localStorage.setItem(
+            "admin",
+            JSON.stringify(
+                loginResponse
+            )
+        );
+
+    } catch (error) {
+
+        console.warn(
+            "Could not save admin object:",
+            error
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   LOGIN
+========================================================= */
+
+async function handleLogin(
+    event
+) {
+
+    event.preventDefault();
+
+
+    const loginId =
+        document.getElementById(
+            "loginId"
+        ).value.trim();
+
+
+    const password =
+        document.getElementById(
+            "loginPassword"
+        ).value;
+
+
+    const loginButton =
+        document.getElementById(
+            "loginButton"
+        );
+
+
+    if (!loginId) {
+
+        showMessage(
+            loginType === "student"
+                ? "Please enter Student ID."
+                : "Please enter Admin ID.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    if (!password) {
+
+        showMessage(
+            "Please enter your password.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    loginButton.disabled =
+        true;
+
+
+    loginButton.textContent =
+        "⏳ Checking Login...";
+
+
+    showMessage(
+        "🔐 Please wait...",
+        "loading"
+    );
+
+
+    try {
+
+        let payload;
+
+
+        /* =============================================
+           STUDENT LOGIN
+        ============================================= */
+
+        if (
+            loginType ===
+            "student"
+        ) {
+
+            payload = {
+
+                action:
+                    "studentLogin",
+
+                studentId:
+                    loginId,
+
+                password:
+                    password
+
+            };
+
+        }
+
+
+        /* =============================================
+           ADMIN LOGIN
+        ============================================= */
+
+        else {
+
+            payload = {
+
+                action:
+                    "adminLogin",
+
+                adminId:
+                    loginId,
+
+                password:
+                    password
+
+            };
+
+        }
+
+
+        console.log(
+            "Login action:",
+            payload.action
+        );
+
+
+        const response =
+            await fetch(
+                API_URL,
+                {
+
+                    method:
+                        "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "text/plain;charset=utf-8"
+
+                    },
+
+                    body:
+                        JSON.stringify(
+                            payload
+                        )
+
+                }
+            );
+
+
+        const data =
+            await readServerResponse(
+                response
+            );
+
+
+        console.log(
+            "Login response:",
+            data
+        );
+
+
+        /* =============================================
+           LOGIN FAILED
+        ============================================= */
+
+        if (
+            !data ||
+            data.success !== true
+        ) {
+
+            showMessage(
+
+                (
+                    data &&
+                    data.message
+                )
+                    ?
+                    data.message
+                    :
+                    "Invalid ID or password.",
+
+                "error"
+
+            );
+
+
+            loginButton.disabled =
+                false;
+
+
+            loginButton.textContent =
+                "🔐 Login";
+
+
+            return;
+
+        }
+
+
+        /* =============================================
+           STUDENT SUCCESS
+        ============================================= */
+
+        if (
+            loginType ===
+            "student"
+        ) {
+
+
+            const returnedStudentId =
+
+                data.studentId ||
+
+                data.studentID ||
+
+                data["Student ID"] ||
+
+                data.id ||
+
+                data.ID ||
+
+                (
+                    data.student &&
+                    (
+                        data.student.studentId ||
+                        data.student.studentID ||
+                        data.student["Student ID"] ||
+                        data.student.id ||
+                        data.student.ID
+                    )
+                ) ||
+
+                loginId;
+
+
+            const returnedStudentName =
+
+                data.studentName ||
+
+                data.student_name ||
+
+                data["Student Name"] ||
+
+                data.name ||
+
+                data.Name ||
+
+                (
+                    data.student &&
+                    (
+                        data.student.studentName ||
+                        data.student["Student Name"] ||
+                        data.student.name ||
+                        data.student.Name
+                    )
+                ) ||
+
+                "Student";
+
+
+            saveStudentSession(
+
+                returnedStudentId,
+
+                returnedStudentName,
+
+                data
+
+            );
+
+
+            showMessage(
+
+                "✅ Student login successful. Opening dashboard...",
+
+                "success"
+
+            );
+
+
+            loginButton.textContent =
+                "✅ Login Successful";
+
+
+            setTimeout(
+
+                function() {
+
+                    window.location.href =
+                        "student.html";
+
+                },
+
+                500
+
+            );
+
+
+            return;
+
+        }
+
+
+        /* =============================================
+           ADMIN SUCCESS
+        ============================================= */
+
+        if (
+            loginType ===
+            "admin"
+        ) {
+
+
+            const returnedAdminId =
+
+                data.adminId ||
+
+                data.adminID ||
+
+                data["Admin ID"] ||
+
+                data.id ||
+
+                data.ID ||
+
+                loginId;
+
+
+            saveAdminSession(
+
+                returnedAdminId,
+
+                data
+
+            );
+
+
+            showMessage(
+
+                "✅ Admin login successful. Opening dashboard...",
+
+                "success"
+
+            );
+
+
+            loginButton.textContent =
+                "✅ Login Successful";
+
+
+            setTimeout(
+
+                function() {
+
+                    window.location.href =
+                        "admin.html";
+
+                },
+
+                500
+
+            );
+
+        }
+
+
+    } catch (error) {
+
+        console.error(
+            "Login error:",
+            error
+        );
+
+
+        showMessage(
+
+            error.message ||
+
+            "Unable to connect to server. Please try again.",
+
+            "error"
+
+        );
+
+
+        loginButton.disabled =
+            false;
+
+
+        loginButton.textContent =
+            "🔐 Login";
+
+    }
+
+}
+
+
+/* =========================================================
+   INITIAL PAGE
+========================================================= */
+
+document.addEventListener(
+
+    "DOMContentLoaded",
+
+    function() {
+
+        selectLoginType(
+            "student"
+        );
+
+    }
+
+);
+
+</script>
+
+</body>
+</html>
