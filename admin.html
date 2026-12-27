@@ -1,0 +1,5012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel - Online Exam Portal</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fb;
+    color: #222;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    background: linear-gradient(135deg, #1565c0, #42a5f5);
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.15);
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.header p {
+    margin: 5px 0 0;
+    opacity: .9;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* =========================
+   SUMMARY
+========================= */
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.summary-card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.08);
+}
+
+.summary-card h3 {
+    margin: 0 0 10px;
+    color: #666;
+    font-size: 14px;
+}
+
+.summary-card .number {
+    font-size: 30px;
+    font-weight: bold;
+    color: #1565c0;
+}
+
+/* =========================
+   SECTION
+========================= */
+
+.section {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.07);
+}
+
+.section h2 {
+    margin-top: 0;
+    color: #1565c0;
+    border-bottom: 2px solid #e7eef8;
+    padding-bottom: 12px;
+}
+
+/* =========================
+   FORM
+========================= */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccd6e0;
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #1976d2;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.btn-primary {
+    background: #1565c0;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #0d47a1;
+}
+
+.btn-success {
+    background: #2e7d32;
+    color: white;
+}
+
+.btn-warning {
+    background: #f9a825;
+    color: white;
+}
+
+.btn-danger {
+    background: #c62828;
+    color: white;
+}
+
+.btn-secondary {
+    background: #607d8b;
+    color: white;
+}
+
+.btn-light {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+button:hover {
+    opacity: .9;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* =========================
+   MESSAGE
+========================= */
+
+.message {
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: none;
+    font-weight: bold;
+}
+
+.message.success {
+    display: block;
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.message.error {
+    display: block;
+    background: #ffebee;
+    color: #c62828;
+}
+
+.message.info {
+    display: block;
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+/* =========================
+   TABLE
+========================= */
+
+.table-wrapper {
+    overflow-x: auto;
+    margin-top: 15px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+th {
+    background: #1565c0;
+    color: white;
+    padding: 12px;
+    text-align: left;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+td {
+    padding: 11px;
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+tr:hover td {
+    background: #f8fbff;
+}
+
+.actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.actions button {
+    padding: 7px 10px;
+    font-size: 12px;
+}
+
+/* =========================
+   BADGES
+========================= */
+
+.badge {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.badge-published {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.badge-unpublished {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.badge-draft {
+    background: #fff8e1;
+    color: #f57f17;
+}
+
+.badge-completed {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.badge-pending {
+    background: #fff3e0;
+    color: #ef6c00;
+}
+
+/* =========================
+   ASSIGNMENT
+========================= */
+
+.checkbox-list {
+    border: 1px solid #ccd6e0;
+    border-radius: 8px;
+    padding: 12px;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px;
+    border-bottom: 1px solid #eee;
+}
+
+.checkbox-item:last-child {
+    border-bottom: none;
+}
+
+.checkbox-item input {
+    width: auto;
+}
+
+.selected-count {
+    margin-top: 8px;
+    color: #1565c0;
+    font-weight: bold;
+}
+
+.empty {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
+
+.file-info {
+    margin-top: 6px;
+    color: #666;
+    font-size: 12px;
+}
+
+.small-text {
+    font-size: 12px;
+    color: #666;
+}
+
+.result-form {
+    background: #f8fbff;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.photo-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.photo-buttons button {
+    padding: 6px 9px;
+    font-size: 11px;
+}
+
+.no-photo {
+    color: #999;
+    font-size: 12px;
+}
+
+.submission-linked {
+    color: #2e7d32;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.submission-not-linked {
+    color: #ef6c00;
+    font-size: 12px;
+}
+
+/* =========================
+   PHOTO VIEWER
+========================= */
+
+.photo-modal {
+    display: none;
+    position: fixed;
+    z-index: 99999;
+    inset: 0;
+    background: rgba(0,0,0,.88);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.photo-modal.show {
+    display: flex;
+}
+
+.photo-modal-content {
+    width: min(1100px, 96vw);
+    height: min(90vh, 800px);
+    background: white;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 10px 50px rgba(0,0,0,.5);
+}
+
+.photo-modal-header {
+    background: #1565c0;
+    color: white;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.photo-modal-title {
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.photo-close {
+    background: #c62828;
+    color: white;
+    padding: 7px 12px;
+}
+
+.photo-modal-body {
+    flex: 1;
+    min-height: 0;
+    background: #222;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.photo-modal-body img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.photo-modal-footer {
+    background: white;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.photo-counter {
+    font-weight: bold;
+    color: #555;
+    min-width: 100px;
+    text-align: center;
+}
+
+.photo-nav {
+    padding: 8px 15px;
+}
+
+.photo-all-button {
+    background: #607d8b;
+    color: white;
+}
+
+/* =========================
+   RESULT FILTER INFO
+========================= */
+
+.result-declared-note {
+    margin-top: 8px;
+    color: #2e7d32;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.result-paper-option-declared {
+    color: #999;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+    .summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .summary {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .container {
+        padding: 10px;
+    }
+
+    .section {
+        padding: 15px;
+    }
+
+    .header {
+        padding: 15px;
+    }
+
+    .header h1 {
+        font-size: 20px;
+    }
+
+    .photo-modal {
+        padding: 5px;
+    }
+
+    .photo-modal-content {
+        width: 100%;
+        height: 95vh;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+    <div>
+        <h1>Online Exam Portal</h1>
+        <p>Administrator Dashboard</p>
+    </div>
+
+    <button class="btn-light" onclick="logout()">
+        Logout
+    </button>
+
+</div>
+
+
+<div class="container">
+
+    <!-- =========================
+         SUMMARY
+    ========================== -->
+
+    <div class="summary">
+
+        <div class="summary-card">
+            <h3>Students</h3>
+            <div class="number" id="studentCount">0</div>
+        </div>
+
+        <div class="summary-card">
+            <h3>Subjects</h3>
+            <div class="number" id="subjectCount">0</div>
+        </div>
+
+        <div class="summary-card">
+            <h3>Question Papers</h3>
+            <div class="number" id="paperCount">0</div>
+        </div>
+
+        <div class="summary-card">
+            <h3>Submissions</h3>
+            <div class="number" id="submissionCount">0</div>
+        </div>
+
+    </div>
+
+
+    <div id="message" class="message"></div>
+
+
+    <!-- =========================
+         STUDENT MANAGEMENT
+    ========================== -->
+
+    <div class="section">
+
+        <h2>Student Management</h2>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label>Student ID</label>
+
+                <input
+                    type="text"
+                    id="studentId"
+                    placeholder="Enter student ID"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Student Name</label>
+
+                <input
+                    type="text"
+                    id="studentName"
+                    placeholder="Enter student name"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Password</label>
+
+                <input
+                    type="text"
+                    id="studentPassword"
+                    placeholder="Enter password"
+                >
+
+            </div>
+
+
+            <div
+                class="form-group"
+                style="justify-content:end;"
+            >
+
+                <button
+                    class="btn-primary"
+                    onclick="createStudent()"
+                >
+                    Create Student
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>#</th>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>Password</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="studentTableBody"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         SUBJECT MANAGEMENT
+    ========================== -->
+
+    <div class="section">
+
+        <h2>Subject Management</h2>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label>Subject Name</label>
+
+                <input
+                    type="text"
+                    id="subjectName"
+                    placeholder="Enter subject name"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Subject Code</label>
+
+                <input
+                    type="text"
+                    id="subjectCode"
+                    placeholder="Example: 216"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <button
+                    class="btn-primary"
+                    onclick="createSubject()"
+                >
+                    Add Subject
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>#</th>
+                        <th>Subject ID</th>
+                        <th>Subject Name</th>
+                        <th>Subject Code</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="subjectTableBody"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         ASSIGN SUBJECTS
+    ========================== -->
+
+    <div class="section">
+
+        <h2>Assign Subjects to Student</h2>
+
+        <div class="form-group">
+
+            <label>Select Student</label>
+
+            <select
+                id="assignmentStudent"
+                onchange="loadStudentAssignments()"
+            >
+
+                <option value="">
+                    Select Student
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <br>
+
+
+        <label>Select Subjects</label>
+
+        <div
+            class="checkbox-list"
+            id="assignmentSubjects"
+        >
+
+            <div class="empty">
+                Select a student first.
+            </div>
+
+        </div>
+
+
+        <div
+            class="selected-count"
+            id="selectedSubjectCount"
+        >
+            Selected: 0 / 10
+        </div>
+
+
+        <br>
+
+
+        <button
+            class="btn-primary"
+            onclick="saveAssignments()"
+        >
+            Save Assigned Subjects
+        </button>
+
+    </div>
+
+
+    <!-- =========================
+         QUESTION PAPER MANAGEMENT
+    ========================== -->
+
+    <div class="section">
+
+        <h2>Question Paper Management</h2>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label>Paper Code</label>
+
+                <input
+                    type="text"
+                    id="paperCode"
+                    placeholder="Example: HS216-01"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Subject</label>
+
+                <select id="paperSubject">
+
+                    <option value="">
+                        Select Subject
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Paper Title</label>
+
+                <input
+                    type="text"
+                    id="paperTitle"
+                    placeholder="Enter question paper title"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Total Marks</label>
+
+                <input
+                    type="number"
+                    id="totalMarks"
+                    placeholder="Example: 20"
+                    min="1"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Exam Start</label>
+
+                <input
+                    type="datetime-local"
+                    id="examStart"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Exam End</label>
+
+                <input
+                    type="datetime-local"
+                    id="examEnd"
+                >
+
+            </div>
+
+
+            <div class="form-group full">
+
+                <label>Question Paper PDF</label>
+
+                <input
+                    type="file"
+                    id="paperFile"
+                    accept="application/pdf,.pdf"
+                >
+
+                <div class="file-info">
+                    Only PDF files are allowed.
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <button
+                    class="btn-primary"
+                    id="uploadPaperButton"
+                    onclick="uploadPaper()"
+                >
+                    Upload Question Paper
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Paper Code</th>
+                        <th>Subject</th>
+                        <th>Title</th>
+                        <th>Total Marks</th>
+                        <th>Published</th>
+                        <th>Exam Start</th>
+                        <th>Exam End</th>
+                        <th>Uploaded</th>
+                        <th>Actions</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="paperTableBody"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         STUDENT SUBMISSIONS
+    ========================== -->
+
+    <div class="section">
+
+        <h2>Student Submissions</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Paper ID</th>
+                        <th>Student Name</th>
+                        <th>Subject Name</th>
+                        <th>Exam Name</th>
+                        <th>Submission Type</th>
+                        <th>Status</th>
+                        <th>Photo Count</th>
+                        <th>Photo</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="submissionTableBody"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         RESULT MANAGEMENT
+    ========================== -->
+
+    <div class="section">
+
+        <h2>Result Management</h2>
+
+        <div class="result-form">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>Student</label>
+
+                    <select
+                        id="resultStudent"
+                        onchange="loadResultPapersForStudent()"
+                    >
+
+                        <option value="">
+                            Select Student
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Question Paper</label>
+
+                    <select
+                        id="resultPaper"
+                        onchange="loadSelectedResultPaper()"
+                    >
+
+                        <option value="">
+                            Select Question Paper
+                        </option>
+
+                    </select>
+
+                    <div
+                        id="resultDeclaredNote"
+                        class="result-declared-note"
+                    ></div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Subject</label>
+
+                    <input
+                        type="text"
+                        id="resultSubject"
+                        placeholder="Auto linked from submission"
+                        readonly
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Marks Obtained</label>
+
+                    <input
+                        type="number"
+                        id="resultMarks"
+                        placeholder="Enter marks"
+                        min="0"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Total Marks</label>
+
+                    <input
+                        type="number"
+                        id="resultTotal"
+                        placeholder="Total marks"
+                        min="1"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Percentage</label>
+
+                    <input
+                        type="text"
+                        id="resultPercentage"
+                        placeholder="Auto calculated"
+                        readonly
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Result</label>
+
+                    <input
+                        type="text"
+                        id="resultStatus"
+                        placeholder="Auto calculated at 33%"
+                        readonly
+                    >
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label>Remarks</label>
+
+                    <textarea
+                        id="resultRemarks"
+                        rows="3"
+                        placeholder="Enter remarks"
+                    ></textarea>
+
+                </div>
+
+            </div>
+
+
+            <br>
+
+
+            <button
+                class="btn-primary"
+                onclick="saveResult()"
+            >
+                Save / Update Result
+            </button>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Student</th>
+                        <th>Subject</th>
+                        <th>Paper</th>
+                        <th>Marks</th>
+                        <th>Total</th>
+                        <th>Percentage</th>
+                        <th>Result</th>
+                        <th>Remarks</th>
+                        <th>Submission</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="resultTableBody"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     PHOTO VIEWER MODAL
+========================== -->
+
+<div
+    id="photoModal"
+    class="photo-modal"
+    onclick="handlePhotoModalClick(event)"
+>
+
+    <div class="photo-modal-content">
+
+        <div class="photo-modal-header">
+
+            <div
+                id="photoModalTitle"
+                class="photo-modal-title"
+            >
+                Student Answer Sheet
+            </div>
+
+            <button
+                class="photo-close"
+                onclick="closePhotoModal()"
+            >
+                ✕ Close
+            </button>
+
+        </div>
+
+
+        <div class="photo-modal-body">
+
+            <img
+                id="photoModalImage"
+                src=""
+                alt="Student Answer Sheet"
+            >
+
+        </div>
+
+
+        <div class="photo-modal-footer">
+
+            <button
+                id="photoPrevButton"
+                class="btn-secondary photo-nav"
+                onclick="previousPhoto()"
+            >
+                ◀ Previous
+            </button>
+
+
+            <div
+                id="photoCounter"
+                class="photo-counter"
+            >
+                1 / 1
+            </div>
+
+
+            <button
+                id="photoNextButton"
+                class="btn-primary photo-nav"
+                onclick="nextPhoto()"
+            >
+                Next ▶
+            </button>
+
+
+            <button
+                class="photo-all-button photo-nav"
+                onclick="openCurrentPhotoInNewTab()"
+            >
+                Open in New Tab
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const API_URL =
+"https://script.google.com/macros/s/AKfycbxdzpQvRDFD8aoVanwPostU_19pTIjy_ruHwsLZ8slCjox831OxRNWfH94oXSsV_5ctUA/exec";
+
+
+let students = [];
+let subjects = [];
+let assignments = [];
+let papers = [];
+let submissions = [];
+let results = [];
+
+
+/* =========================
+   PHOTO VIEWER VARIABLES
+========================= */
+
+let currentPhotoUrls = [];
+let currentPhotoIndex = 0;
+
+
+/* =====================================================
+   API
+===================================================== */
+
+async function api(action, data = {}) {
+
+    const payload = {
+        action: action,
+        ...data
+    };
+
+    const response = await fetch(API_URL, {
+        method: "POST",
+        body: JSON.stringify(payload)
+    });
+
+    const text = await response.text();
+
+    console.log(action, text);
+
+    if (!text) {
+        throw new Error("Empty server response.");
+    }
+
+    let result;
+
+    try {
+
+        result = JSON.parse(text);
+
+    } catch (error) {
+
+        console.error("Invalid JSON:", text);
+
+        throw new Error(
+            "Invalid response from server."
+        );
+    }
+
+    if (result.success === false) {
+
+        throw new Error(
+            result.message ||
+            "Request failed."
+        );
+    }
+
+    return result;
+}
+
+
+/* =====================================================
+   MESSAGE
+===================================================== */
+
+function showMessage(message, type = "success") {
+
+    const box =
+        document.getElementById("message");
+
+    box.textContent = message;
+
+    box.className =
+        "message " + type;
+
+    clearTimeout(window.messageTimer);
+
+    window.messageTimer =
+        setTimeout(() => {
+
+            box.style.display = "none";
+
+        }, 5000);
+
+    box.style.display = "block";
+}
+
+
+/* =====================================================
+   INITIAL LOAD
+===================================================== */
+
+window.addEventListener(
+    "load",
+    async function() {
+
+        await refreshData();
+
+    }
+);
+
+
+/* =====================================================
+   REFRESH DATA
+===================================================== */
+
+async function refreshData() {
+
+    try {
+
+        showMessage(
+            "Loading data...",
+            "info"
+        );
+
+
+        const data =
+            await Promise.all([
+
+                api("getStudents"),
+
+                api("getSubjects"),
+
+                api("getAssignments"),
+
+                api("getPapers"),
+
+                api("getSubmissions"),
+
+                api("getResults")
+
+            ]);
+
+
+        students =
+            data[0].students ||
+            data[0].records ||
+            [];
+
+
+        subjects =
+            data[1].subjects ||
+            data[1].records ||
+            [];
+
+
+        assignments =
+            data[2].assignments ||
+            data[2].records ||
+            [];
+
+
+        papers =
+            data[3].papers ||
+            data[3].records ||
+            [];
+
+
+        submissions =
+            data[4].submissions ||
+            data[4].records ||
+            [];
+
+
+        results =
+            data[5].results ||
+            data[5].records ||
+            [];
+
+
+        renderAll();
+
+
+        showMessage(
+            "Data loaded successfully.",
+            "success"
+        );
+
+
+    } catch (error) {
+
+        console.error(error);
+
+        showMessage(
+            error.message,
+            "error"
+        );
+    }
+}
+
+
+/* =====================================================
+   RENDER ALL
+===================================================== */
+
+function renderAll() {
+
+    document.getElementById(
+        "studentCount"
+    ).textContent =
+        students.length;
+
+
+    document.getElementById(
+        "subjectCount"
+    ).textContent =
+        subjects.length;
+
+
+    document.getElementById(
+        "paperCount"
+    ).textContent =
+        papers.length;
+
+
+    document.getElementById(
+        "submissionCount"
+    ).textContent =
+        submissions.length;
+
+
+    renderStudents();
+
+    renderSubjects();
+
+    populateStudentDropdowns();
+
+    populatePaperDropdown();
+
+    populatePaperSubject();
+
+    renderPapers();
+
+    renderSubmissions();
+
+    renderResults();
+
+}
+
+
+/* =====================================================
+   GENERIC VALUE HELPER
+===================================================== */
+
+function value(obj, keys) {
+
+    for (const key of keys) {
+
+        if (
+            obj &&
+            obj[key] !== undefined &&
+            obj[key] !== null &&
+            obj[key] !== ""
+        ) {
+
+            return obj[key];
+
+        }
+
+    }
+
+    return "";
+}
+
+
+/* =====================================================
+   STUDENT HELPERS
+===================================================== */
+
+function getStudentId(student) {
+
+    return value(student, [
+        "studentId",
+        "Student ID",
+        "StudentId",
+        "id",
+        "ID"
+    ]);
+}
+
+
+function getStudentName(student) {
+
+    return value(student, [
+        "studentName",
+        "Student Name",
+        "StudentName",
+        "name",
+        "Name"
+    ]);
+}
+
+
+/* =====================================================
+   SUBJECT HELPERS
+===================================================== */
+
+function getSubjectId(subject) {
+
+    return value(subject, [
+        "subjectId",
+        "Subject ID",
+        "SubjectId",
+        "id",
+        "ID"
+    ]);
+}
+
+
+function getSubjectName(subject) {
+
+    return value(subject, [
+        "subjectName",
+        "Subject Name",
+        "SubjectName",
+        "name",
+        "Name"
+    ]);
+}
+
+
+function getSubjectCode(subject) {
+
+    return value(subject, [
+        "subjectCode",
+        "Subject Code",
+        "SubjectCode",
+        "code",
+        "Code"
+    ]);
+}
+
+
+/* =====================================================
+   PAPER HELPERS
+===================================================== */
+
+function getPaperId(paper) {
+
+    return value(paper, [
+        "paperId",
+        "Paper ID",
+        "PaperId",
+        "id",
+        "ID"
+    ]);
+}
+
+
+function getPaperSubjectId(paper) {
+
+    return value(paper, [
+        "subjectId",
+        "Subject ID",
+        "SubjectId"
+    ]);
+}
+
+
+function getPaperCode(paper) {
+
+    return value(paper, [
+        "paperCode",
+        "Paper Code",
+        "PaperCode"
+    ]);
+}
+
+
+function getPaperTitle(paper) {
+
+    return value(paper, [
+        "paperTitle",
+        "Paper Title",
+        "PaperTitle",
+        "title",
+        "Title"
+    ]);
+}
+
+
+function getPaperTotalMarks(paper) {
+
+    return value(paper, [
+        "totalMarks",
+        "Total Marks",
+        "TotalMarks"
+    ]);
+}
+
+
+function getFileUrl(paper) {
+
+    return value(paper, [
+        "fileUrl",
+        "File URL",
+        "FileUrl",
+        "url",
+        "URL"
+    ]);
+}
+
+
+/* =====================================================
+   SUBMISSION HELPERS
+===================================================== */
+
+function getSubmissionStudentId(item) {
+
+    return value(item, [
+        "studentId",
+        "Student ID",
+        "StudentId"
+    ]);
+}
+
+
+function getSubmissionPaperId(item) {
+
+    return value(item, [
+        "paperId",
+        "Paper ID",
+        "PaperId"
+    ]);
+}
+
+
+function getSubmissionSubjectId(item) {
+
+    return value(item, [
+        "subjectId",
+        "Subject ID",
+        "SubjectId"
+    ]);
+}
+
+
+function getSubmissionSubjectName(item) {
+
+    return value(item, [
+        "subjectName",
+        "Subject Name",
+        "SubjectName"
+    ]);
+}
+
+
+function getSubmissionPhotoUrls(item) {
+
+    let photos = value(item, [
+        "photoUrls",
+        "Photo URLs",
+        "PhotoUrls",
+        "photoUrl",
+        "Photo URL",
+        "PhotoUrl",
+        "photos",
+        "Photos",
+        "photo",
+        "Photo"
+    ]);
+
+    if (!photos) {
+        return [];
+    }
+
+
+    if (Array.isArray(photos)) {
+
+        return photos
+            .filter(Boolean)
+            .map(String);
+
+    }
+
+
+    return String(photos)
+        .split(/\r?\n|,|\s*\|\s*/)
+        .map(url => url.trim())
+        .filter(url => url);
+
+}
+
+
+function findSubmission(studentId, paperId) {
+
+    return submissions.find(item => {
+
+        const sid =
+            getSubmissionStudentId(item);
+
+        const pid =
+            getSubmissionPaperId(item);
+
+        return (
+            String(sid) === String(studentId) &&
+            String(pid) === String(paperId)
+        );
+
+    });
+
+}
+
+
+/* =====================================================
+   RESULT CHECK
+   IMPORTANT:
+   Checks whether result is already declared
+   for THIS STUDENT + THIS PAPER.
+===================================================== */
+
+function hasDeclaredResult(studentId, paperId) {
+
+    return results.some(item => {
+
+        const resultStudentId =
+            value(item, [
+                "studentId",
+                "Student ID",
+                "StudentId"
+            ]);
+
+        const resultPaperId =
+            value(item, [
+                "paperId",
+                "Paper ID",
+                "PaperId"
+            ]);
+
+        return (
+            String(resultStudentId) === String(studentId) &&
+            String(resultPaperId) === String(paperId)
+        );
+
+    });
+
+}
+
+
+/* =====================================================
+   DATE
+===================================================== */
+
+function formatDateTime(dateValue) {
+
+    if (!dateValue) {
+        return "";
+    }
+
+    const date =
+        new Date(dateValue);
+
+    if (isNaN(date.getTime())) {
+        return dateValue;
+    }
+
+    return date.toLocaleString(
+        "en-IN",
+        {
+            dateStyle: "short",
+            timeStyle: "short"
+        }
+    );
+}
+
+
+/* =====================================================
+   STUDENTS
+===================================================== */
+
+function renderStudents() {
+
+    const body =
+        document.getElementById(
+            "studentTableBody"
+        );
+
+
+    if (!students.length) {
+
+        body.innerHTML =
+            '<tr><td colspan="5" class="empty">No students found.</td></tr>';
+
+        return;
+    }
+
+
+    body.innerHTML =
+        students.map(
+            (student, index) => {
+
+                const id =
+                    getStudentId(student);
+
+                const name =
+                    getStudentName(student);
+
+                const password =
+                    value(student, [
+                        "password",
+                        "Password"
+                    ]);
+
+
+                return `
+                    <tr>
+
+                        <td>${index + 1}</td>
+
+                        <td>
+                            ${escapeHtml(id)}
+                        </td>
+
+                        <td>
+                            ${escapeHtml(name)}
+                        </td>
+
+                        <td>
+                            ${escapeHtml(password)}
+                        </td>
+
+                        <td>
+
+                            <button
+                                class="btn-danger"
+                                onclick="deleteStudent('${escapeAttr(id)}')"
+                            >
+                                Delete
+                            </button>
+
+                        </td>
+
+                    </tr>
+                `;
+
+            }
+        ).join("");
+}
+
+
+async function createStudent() {
+
+    const studentId =
+        document.getElementById(
+            "studentId"
+        ).value.trim();
+
+
+    const studentName =
+        document.getElementById(
+            "studentName"
+        ).value.trim();
+
+
+    const password =
+        document.getElementById(
+            "studentPassword"
+        ).value.trim();
+
+
+    if (
+        !studentId ||
+        !studentName ||
+        !password
+    ) {
+
+        showMessage(
+            "Please fill Student ID, Name and Password.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    try {
+
+        await api(
+            "createStudent",
+            {
+                studentId,
+                studentName,
+                password
+            }
+        );
+
+
+        document.getElementById(
+            "studentId"
+        ).value = "";
+
+
+        document.getElementById(
+            "studentName"
+        ).value = "";
+
+
+        document.getElementById(
+            "studentPassword"
+        ).value = "";
+
+
+        showMessage(
+            "Student created successfully."
+        );
+
+
+        await refreshData();
+
+
+    } catch (error) {
+
+        showMessage(
+            error.message,
+            "error"
+        );
+    }
+}
+
+
+async function deleteStudent(studentId) {
+
+    if (
+        !confirm(
+            "Delete this student?"
+        )
+    ) {
+        return;
+    }
+
+
+    try {
+
+        await api(
+            "deleteStudent",
+            {
+                studentId
+            }
+        );
+
+
+        showMessage(
+            "Student deleted successfully."
+        );
+
+
+        await refreshData();
+
+
+    } catch (error) {
+
+        showMessage(
+            error.message,
+            "error"
+        );
+    }
+}
+
+
+/* =====================================================
+   SUBJECTS
+===================================================== */
+
+function renderSubjects() {
+
+    const body =
+        document.getElementById(
+            "subjectTableBody"
+        );
+
+
+    if (!subjects.length) {
+
+        body.innerHTML =
+            '<tr><td colspan="4" class="empty">No subjects found.</td></tr>';
+
+        return;
+    }
+
+
+    body.innerHTML =
+        subjects.map(
+            (subject, index) => {
+
+                return `
+                    <tr>
+
+                        <td>
+                            ${index + 1}
+                        </td>
+
+                        <td>
+                            ${escapeHtml(
+                                getSubjectId(subject)
+                            )}
+                        </td>
+
+                        <td>
+                            ${escapeHtml(
+                                getSubjectName(subject)
+                            )}
+                        </td>
+
+                        <td>
+                            ${escapeHtml(
+                                getSubjectCode(subject)
+                            )}
+                        </td>
+
+                    </tr>
+                `;
+
+            }
+        ).join("");
+}
+
+
+async function createSubject() {
+
+    const subjectName =
+        document.getElementById(
+            "subjectName"
+        ).value.trim();
+
+
+    const subjectCode =
+        document.getElementById(
+            "subjectCode"
+        ).value.trim();
+
+
+    if (
+        !subjectName ||
+        !subjectCode
+    ) {
+
+        showMessage(
+            "Please enter subject name and code.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    try {
+
+        await api(
+            "createSubject",
+            {
+                subjectName,
+                subjectCode
+            }
+        );
+
+
+        document.getElementById(
+            "subjectName"
+        ).value = "";
+
+
+        document.getElementById(
+            "subjectCode"
+        ).value = "";
+
+
+        showMessage(
+            "Subject added successfully."
+        );
+
+
+        await refreshData();
+
+
+    } catch (error) {
+
+        showMessage(
+            error.message,
+            "error"
+        );
+    }
+}
+
+
+/* =====================================================
+   STUDENT DROPDOWNS
+===================================================== */
+
+function populateStudentDropdowns() {
+
+    const assignmentSelect =
+        document.getElementById(
+            "assignmentStudent"
+        );
+
+
+    const resultSelect =
+        document.getElementById(
+            "resultStudent"
+        );
+
+
+    const currentAssignment =
+        assignmentSelect.value;
+
+
+    const currentResult =
+        resultSelect.value;
+
+
+    const options =
+        students.map(
+            student => {
+
+                const id =
+                    getStudentId(student);
+
+                const name =
+                    getStudentName(student);
+
+
+                return `
+                    <option value="${escapeAttr(id)}">
+                        ${escapeHtml(id)}
+                        -
+                        ${escapeHtml(name)}
+                    </option>
+                `;
+
+            }
+        ).join("");
+
+
+    assignmentSelect.innerHTML =
+        '<option value="">Select Student</option>' +
+        options;
+
+
+    resultSelect.innerHTML =
+        '<option value="">Select Student</option>' +
+        options;
+
+
+    if (currentAssignment) {
+
+        assignmentSelect.value =
+            currentAssignment;
+
+    }
+
+
+    if (currentResult) {
+
+        resultSelect.value =
+            currentResult;
+
+        loadResultPapersForStudent();
+
+    }
+
+}
+
+
+/* =====================================================
+   ASSIGNMENTS
+===================================================== */
+
+function getAssignedSubjects(studentId) {
+
+    return assignments
+        .filter(item => {
+
+            const sid =
+                value(item, [
+                    "studentId",
+                    "Student ID",
+                    "StudentId"
+                ]);
+
+            return (
+                String(sid) ===
+                String(studentId)
+            );
+
+        })
+        .map(item => {
+
+            return value(item, [
+                "subjectId",
+                "Subject ID",
+                "SubjectId"
+            ]);
+
+        });
+
+}
+
+
+function loadStudentAssignments() {
+
+    const studentId =
+        document.getElementById(
+            "assignmentStudent"
+        ).value;
+
+
+    const container =
+        document.getElementById(
+            "assignmentSubjects"
+        );
+
+
+    if (!studentId) {
+
+        container.innerHTML =
+            '<div class="empty">Select a student first.</div>';
+
+        updateSelectedCount();
+
+        return;
+    }
+
+
+    const assigned =
+        getAssignedSubjects(studentId);
+
+
+    if (!subjects.length) {
+
+        container.innerHTML =
+            '<div class="empty">No subjects available.</div>';
+
+        return;
+    }
+
+
+    container.innerHTML =
+        subjects.map(
+            subject => {
+
+                const subjectId =
+                    getSubjectId(subject);
+
+                const name =
+                    getSubjectName(subject);
+
+                const code =
+                    getSubjectCode(subject);
+
+
+                const checked =
+                    assigned.some(
+                        id =>
+                            String(id) ===
+                            String(subjectId)
+                    );
+
+
+                return `
+                    <label class="checkbox-item">
+
+                        <input
+                            type="checkbox"
+                            class="assignment-checkbox"
+                            value="${escapeAttr(subjectId)}"
+                            ${checked ? "checked" : ""}
+                            onchange="limitAssignments()"
+                        >
+
+                        <span>
+                            ${escapeHtml(name)}
+
+                            ${
+                                code
+                                ?
+                                " (" +
+                                escapeHtml(code) +
+                                ")"
+                                :
+                                ""
+                            }
+                        </span>
+
+                    </label>
+                `;
+
+            }
+        ).join("");
+
+
+    updateSelectedCount();
+}
+
+
+function limitAssignments() {
+
+    const boxes =
+        document.querySelectorAll(
+            ".assignment-checkbox"
+        );
+
+
+    const selected =
+        [...boxes].filter(
+            box => box.checked
+        );
+
+
+    if (selected.length > 10) {
+
+        const last =
+            selected[
+                selected.length - 1
+            ];
+
+
+        last.checked = false;
+
+
+        showMessage(
+            "Maximum 10 subjects can be assigned to one student.",
+            "error"
+        );
+    }
+
+
+    updateSelectedCount();
+}
+
+
+function updateSelectedCount() {
+
+    const boxes =
+        document.querySelectorAll(
+            ".assignment-checkbox"
+        );
+
+
+    const count =
+        [...boxes].filter(
+            box => box.checked
+        ).length;
+
+
+    document.getElementById(
+        "selectedSubjectCount"
+    ).textContent =
+        `Selected: ${count} / 10`;
+}
+
+
+async function saveAssignments() {
+
+    const studentId =
+        document.getElementById(
+            "assignmentStudent"
+        ).value;
+
+
+    if (!studentId) {
+
+        showMessage(
+            "Please select a student.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    const boxes =
+        document.querySelectorAll(
+            ".assignment-checkbox"
+        );
+
+
+    const selected =
+        [...boxes]
+            .filter(
+                box => box.checked
+            )
+            .map(
+                box => box.value
+            );
+
+
+    if (selected.length > 10) {
+
+        showMessage(
+            "Maximum 10 subjects can be assigned.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    try {
+
+        const current =
+            getAssignedSubjects(
+                studentId
+            );
+
+
+        for (
+            const subjectId of current
+        ) {
+
+            if (
+                !selected.includes(
+                    String(subjectId)
+                )
+            ) {
+
+                await api(
+                    "removeAssignment",
+                    {
+                        studentId,
+                        subjectId
+                    }
+                );
+
+            }
+
+        }
+
+
+        for (
+            const subjectId of selected
+        ) {
+
+            if (
+                !current
+                    .map(String)
+                    .includes(
+                        String(subjectId)
+                    )
+            ) {
+
+                await api(
+                    "assignSubject",
+                    {
+                        studentId,
+                        subjectId
+                    }
+                );
+
+            }
+
+        }
+
+
+        showMessage(
+            "Subject assignments saved successfully."
+        );
+
+
+        await refreshData();
+
+
+        loadStudentAssignments();
+
+
+    } catch (error) {
+
+        showMessage(
+            error.message,
+            "error"
+        );
+    }
+}
+
+
+/* =====================================================
+   PAPER SUBJECT
+===================================================== */
+
+function populatePaperSubject() {
+
+    const select =
+        document.getElementById(
+            "paperSubject"
+        );
+
+
+    const current =
+        select.value;
+
+
+    select.innerHTML =
+        '<option value="">Select Subject</option>' +
+
+        subjects.map(
+            subject => {
+
+                const id =
+                    getSubjectId(subject);
+
+                const name =
+                    getSubjectName(subject);
+
+                const code =
+                    getSubjectCode(subject);
+
+
+                return `
+                    <option value="${escapeAttr(id)}">
+
+                        ${escapeHtml(name)}
+
+                        ${
+                            code
+                            ?
+                            " (" +
+                            escapeHtml(code) +
+                            ")"
+                            :
+                            ""
+                        }
+
+                    </option>
+                `;
+
+            }
+        ).join("");
+
+
+    if (current) {
+        select.value = current;
+    }
+}
+
+
+/* =====================================================
+   RESULT PAPER DROPDOWN
+===================================================== */
+
+function populatePaperDropdown() {
+
+    const select =
+        document.getElementById(
+            "resultPaper"
+        );
+
+
+    select.innerHTML =
+        '<option value="">Select a student first</option>';
+
+}
+
+
+/* =====================================================
+   RESULT PAPERS LINKED TO SUBMISSIONS
+
+   IMPORTANT CHANGE:
+   Papers already having a result for the
+   selected student are NOT shown again.
+===================================================== */
+
+function loadResultPapersForStudent() {
+
+    const studentId =
+        document.getElementById(
+            "resultStudent"
+        ).value;
+
+
+    const select =
+        document.getElementById(
+            "resultPaper"
+        );
+
+
+    const subjectInput =
+        document.getElementById(
+            "resultSubject"
+        );
+
+
+    const note =
+        document.getElementById(
+            "resultDeclaredNote"
+        );
+
+
+    select.innerHTML =
+        '<option value="">Select Question Paper</option>';
+
+
+    subjectInput.value = "";
+
+    note.textContent = "";
+
+
+    if (!studentId) {
+
+        select.innerHTML =
+            '<option value="">Select Student First</option>';
+
+        return;
+    }
+
+
+    const studentSubmissions =
+        submissions.filter(
+            item =>
+                String(
+                    getSubmissionStudentId(item)
+                ) === String(studentId)
+        );
+
+
+    if (!studentSubmissions.length) {
+
+        select.innerHTML =
+            '<option value="">No submission found</option>';
+
+        return;
+    }
+
+
+    const usedPaperIds = [];
+
+    let declaredCount = 0;
+
+
+    studentSubmissions.forEach(
+        submission => {
+
+            const paperId =
+                getSubmissionPaperId(
+                    submission
+                );
+
+
+            if (!paperId) {
+                return;
+            }
+
+
+            if (
+                usedPaperIds.some(
+                    id =>
+                        String(id) ===
+                        String(paperId)
+                )
+            ) {
+
+                return;
+
+            }
+
+
+            usedPaperIds.push(paperId);
+
+
+            /*
+             * NEW:
+             *
+             * If result already exists for
+             * this student + paper, do not
+             * put it into the selection.
+             */
+
+            if (
+                hasDeclaredResult(
+                    studentId,
+                    paperId
+                )
+            ) {
+
+                declaredCount++;
+
+                return;
+
+            }
+
+
+            const paper =
+                papers.find(
+                    p =>
+                        String(
+                            getPaperId(p)
+                        ) === String(paperId)
+                );
+
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+
+            option.value =
+                paperId;
+
+
+            if (paper) {
+
+                const code =
+                    getPaperCode(paper);
+
+                const title =
+                    getPaperTitle(paper);
+
+                option.textContent =
+                    (
+                        code
+                        ?
+                        code + " - "
+                        :
+                        ""
+                    ) +
+                    title;
+
+            } else {
+
+                option.textContent =
+                    String(paperId);
+
+            }
+
+
+            select.appendChild(
+                option
+            );
+
+        }
+    );
+
+
+    /*
+     * If all submitted papers already
+     * have declared results.
+     */
+
+    if (
+        select.options.length === 1
+    ) {
+
+        select.innerHTML =
+            '<option value="">All submitted papers have declared results</option>';
+
+    }
+
+
+    if (declaredCount > 0) {
+
+        note.textContent =
+            declaredCount +
+            " paper result already declared and hidden from selection.";
+
+    }
+
+
+    loadSelectedResultPaper();
+}
+
+
+/* =====================================================
+   SELECTED RESULT PAPER
+===================================================== */
+
+function loadSelectedResultPaper() {
+
+    const studentId =
+        document.getElementById(
+            "resultStudent"
+        ).value;
+
+
+    const paperId =
+        document.getElementById(
+            "resultPaper"
+        ).value;
+
+
+    const subjectInput =
+        document.getElementById(
+            "resultSubject"
+        );
+
+
+    if (!studentId || !paperId) {
+
+        subjectInput.value = "";
+
+        return;
+    }
+
+
+    const submission =
+        findSubmission(
+            studentId,
+            paperId
+        );
+
+
+    const paper =
+        papers.find(
+            p =>
+                String(
+                    getPaperId(p)
+                ) === String(paperId)
+        );
+
+
+    let subjectName = "";
+
+
+    if (submission) {
+
+        subjectName =
+            getSubmissionSubjectName(
+                submission
+            );
+
+
+        if (!subjectName) {
+
+            const subjectId =
+                getSubmissionSubjectId(
+                    submission
+                );
+
+
+            const subject =
+                subjects.find(
+                    s =>
+                        String(
+                            getSubjectId(s)
+                        ) ===
+                        String(subjectId)
+                );
+
+
+            if (subject) {
+
+                subjectName =
+                    getSubjectName(
+                        subject
+                    );
+
+            }
+
+        }
+
+    }
+
+
+    if (!subjectName && paper) {
+
+        const subjectId =
+            getPaperSubjectId(
+                paper
+            );
+
+
+        const subject =
+            subjects.find(
+                s =>
+                    String(
+                        getSubjectId(s)
+                    ) === String(subjectId)
+            );
+
+
+        if (subject) {
+
+            subjectName =
+                getSubjectName(
+                    subject
+                );
+
+        }
+
+    }
+
+
+    subjectInput.value =
+        subjectName || "Subject not found";
+
+
+    if (paper) {
+
+        const total =
+            getPaperTotalMarks(
+                paper
+            );
+
+
+        if (
+            total &&
+            !document.getElementById(
+                "resultTotal"
+            ).value
+        ) {
+
+            document.getElementById(
+                "resultTotal"
+            ).value = total;
+
+            calculatePercentage();
+
+        }
+
+    }
+}
+
+
+/* =====================================================
+   PAPER STATUS
+===================================================== */
+
+function normalizePaperStatus(paper) {
+
+    const raw =
+        value(
+            paper,
+            [
+                "published",
+                "Published",
+                "status",
+                "Status"
+            ]
+        );
+
+
+    const text =
+        String(raw)
+            .trim()
+            .toLowerCase();
+
+
+    if (
+        text === "yes" ||
+        text === "true" ||
+        text === "publish" ||
+        text === "published"
+    ) {
+
+        return "Published";
+
+    }
+
+
+    if (
+        text === "no" ||
+        text === "false" ||
+        text === "unpublish" ||
+        text === "unpublished"
+    ) {
+
+        return "Unpublished";
+
+    }
+
+
+    if (
+        text === "draft"
+    ) {
+
+        return "Draft";
+
+    }
+
+
+    return "Draft";
+}
+
+
+/* =====================================================
+   RENDER PAPERS
+===================================================== */
+
+function renderPapers() {
+
+    const body =
+        document.getElementById(
+            "paperTableBody"
+        );
+
+
+    if (!papers.length) {
+
+        body.innerHTML =
+            '<tr><td colspan="9" class="empty">No question papers found.</td></tr>';
+
+        return;
+    }
+
+
+    body.innerHTML =
+        papers.map(
+            paper => {
+
+                const id =
+                    getPaperId(paper);
+
+
+                const subjectId =
+                    getPaperSubjectId(
+                        paper
+                    );
+
+
+                const subject =
+                    subjects.find(
+                        s =>
+                            String(
+                                getSubjectId(s)
+                            ) ===
+                            String(subjectId)
+                    );
+
+
+                const subjectName =
+                    subject
+                    ?
+                    getSubjectName(subject)
+                    :
+                    subjectId;
+
+
+                const status =
+                    normalizePaperStatus(
+                        paper
+                    );
+
+
+                let badgeClass =
+                    "badge-draft";
+
+
+                if (
+                    status === "Published"
+                ) {
+
+                    badgeClass =
+                        "badge-published";
+
+                } else if (
+                    status === "Unpublished"
+                ) {
+
+                    badgeClass =
+                        "badge-unpublished";
+
+                }
+
+
+                const examStart =
+                    value(
+                        paper,
+                        [
+                            "examStart",
+                            "Exam Start",
+                            "ExamStart"
+                        ]
+                    );
+
+
+                const examEnd =
+                    value(
+                        paper,
+                        [
+                            "examEnd",
+                            "Exam End",
+                            "ExamEnd"
+                        ]
+                    );
+
+
+                const uploaded =
+                    value(
+                        paper,
+                        [
+                            "uploaded",
+                            "Uploaded",
+                            "createdAt",
+                            "Created At",
+                            "timestamp",
+                            "Timestamp"
+                        ]
+                    );
+
+
+                return `
+                    <tr>
+
+                        <td>
+                            ${escapeHtml(
+                                getPaperCode(paper)
+                            )}
+                        </td>
+
+                        <td>
+                            ${escapeHtml(
+                                subjectName
+                            )}
+                        </td>
+
+                        <td>
+                            ${escapeHtml(
+                                getPaperTitle(paper)
+                            )}
+                        </td>
+
+                        <td>
+                            ${escapeHtml(
+                                getPaperTotalMarks(paper)
+                            )}
+                        </td>
+
+                        <td>
+
+                            <span
+                                class="badge ${badgeClass}"
+                            >
+                                ${status}
+                            </span>
+
+                        </td>
+
+                        <td>
+                            ${escapeHtml(
+                                formatDateTime(
+                                    examStart
+                                )
+                            )}
+                        </td>
+
+                        <td>
+                            ${escapeHtml(
+                                formatDateTime(
+                                    examEnd
+                                )
+                            )}
+                        </td>
+
+                        <td>
+                            ${escapeHtml(
+                                formatDateTime(
+                                    uploaded
+                                )
+                            )}
+                        </td>
+
+                        <td>
+
+                            <div class="actions">
+
+                                <button
+                                    class="btn-light"
+                                    onclick="openPaper('${escapeAttr(id)}')"
+                                >
+                                    Open
+                                </button>
+
+
+                                ${
+                                    status === "Published"
+                                    ?
+
+                                    `
+                                    <button
+                                        class="btn-warning"
+                                        onclick="unpublishPaper('${escapeAttr(id)}')"
+                                    >
+                                        Unpublish
+                                    </button>
+                                    `
+
+                                    :
+
+                                    `
+                                    <button
+                                        class="btn-success"
+                                        onclick="publishPaper('${escapeAttr(id)}')"
+                                    >
+                                        Publish
+                                    </button>
+                                    `
+                                }
+
+
+                                <button
+                                    class="btn-danger"
+                                    onclick="deletePaper('${escapeAttr(id)}')"
+                                >
+                                    Delete
+                                </button>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+                `;
+
+            }
+        ).join("");
+}
+
+
+/* =====================================================
+   OPEN PAPER
+===================================================== */
+
+function openPaper(paperId) {
+
+    const paper =
+        papers.find(
+            p =>
+                String(
+                    getPaperId(p)
+                ) === String(paperId)
+        );
+
+
+    if (!paper) {
+
+        showMessage(
+            "Question paper not found.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    const url =
+        getFileUrl(paper);
+
+
+    if (!url) {
+
+        showMessage(
+            "PDF file URL is not available.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    window.open(
+        url,
+        "_blank"
+    );
+}
+
+
+/* =====================================================
+   PUBLISH PAPER
+===================================================== */
+
+async function publishPaper(paperId) {
+
+    if (
+        !confirm(
+            "Publish this question paper?"
+        )
+    ) {
+        return;
+    }
+
+
+    try {
+
+        await api(
+            "publishPaper",
+            {
+                paperId,
+                published: "Yes"
+            }
+        );
+
+
+        showMessage(
+            "Question paper published successfully."
+        );
+
+
+        await refreshData();
+
+
+    } catch (error) {
+
+        showMessage(
+            error.message,
+            "error"
+        );
+    }
+}
+
+
+/* =====================================================
+   UNPUBLISH PAPER
+===================================================== */
+
+async function unpublishPaper(paperId) {
+
+    if (
+        !confirm(
+            "Unpublish this question paper?"
+        )
+    ) {
+        return;
+    }
+
+
+    try {
+
+        await api(
+            "publishPaper",
+            {
+                paperId,
+                published: "No"
+            }
+        );
+
+
+        showMessage(
+            "Question paper unpublished successfully."
+        );
+
+
+        await refreshData();
+
+
+    } catch (error) {
+
+        showMessage(
+            error.message,
+            "error"
+        );
+    }
+}
+
+
+/* =====================================================
+   DELETE PAPER
+===================================================== */
+
+async function deletePaper(paperId) {
+
+    if (
+        !confirm(
+            "Delete this question paper?\n\nThis action cannot be undone."
+        )
+    ) {
+        return;
+    }
+
+
+    try {
+
+        await api(
+            "deletePaper",
+            {
+                paperId
+            }
+        );
+
+
+        showMessage(
+            "Question paper deleted successfully."
+        );
+
+
+        await refreshData();
+
+
+    } catch (error) {
+
+        showMessage(
+            error.message,
+            "error"
+        );
+    }
+}
+
+
+/* =====================================================
+   FILE TO BASE64
+===================================================== */
+
+function fileToBase64(file) {
+
+    return new Promise(
+        (resolve, reject) => {
+
+            const reader =
+                new FileReader();
+
+
+            reader.onload = () => {
+
+                const result =
+                    reader.result;
+
+
+                const base64 =
+                    result.split(",")[1];
+
+
+                resolve(base64);
+
+            };
+
+
+            reader.onerror =
+                reject;
+
+
+            reader.readAsDataURL(
+                file
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   UPLOAD QUESTION PAPER
+===================================================== */
+
+async function uploadPaper() {
+
+    const button =
+        document.getElementById(
+            "uploadPaperButton"
+        );
+
+
+    const paperCode =
+        document.getElementById(
+            "paperCode"
+        ).value.trim();
+
+
+    const subjectId =
+        document.getElementById(
+            "paperSubject"
+        ).value;
+
+
+    const paperTitle =
+        document.getElementById(
+            "paperTitle"
+        ).value.trim();
+
+
+    const totalMarks =
+        document.getElementById(
+            "totalMarks"
+        ).value;
+
+
+    const examStart =
+        document.getElementById(
+            "examStart"
+        ).value;
+
+
+    const examEnd =
+        document.getElementById(
+            "examEnd"
+        ).value;
+
+
+    const fileInput =
+        document.getElementById(
+            "paperFile"
+        );
+
+
+    if (
+        !subjectId ||
+        !paperTitle ||
+        !totalMarks ||
+        !examStart ||
+        !examEnd ||
+        !fileInput.files.length
+    ) {
+
+        showMessage(
+            "Please fill all required question paper details.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    if (
+        new Date(examEnd) <=
+        new Date(examStart)
+    ) {
+
+        showMessage(
+            "Exam End must be after Exam Start.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    const file =
+        fileInput.files[0];
+
+
+    if (
+        file.type !== "application/pdf" &&
+        !file.name
+            .toLowerCase()
+            .endsWith(".pdf")
+    ) {
+
+        showMessage(
+            "Please select a PDF file.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    try {
+
+        button.disabled = true;
+
+        button.textContent =
+            "Uploading...";
+
+
+        showMessage(
+            "Uploading question paper...",
+            "info"
+        );
+
+
+        const base64 =
+            await fileToBase64(
+                file
+            );
+
+
+        await api(
+            "uploadPaper",
+            {
+
+                paperCode,
+
+                subjectId,
+
+                paperTitle,
+
+                totalMarks,
+
+                examStart,
+
+                examEnd,
+
+                fileName:
+                    file.name,
+
+                fileBase64:
+                    base64,
+
+                mimeType:
+                    "application/pdf"
+
+            }
+        );
+
+
+        showMessage(
+            "Question paper uploaded successfully.",
+            "success"
+        );
+
+
+        document.getElementById(
+            "paperCode"
+        ).value = "";
+
+
+        document.getElementById(
+            "paperTitle"
+        ).value = "";
+
+
+        document.getElementById(
+            "totalMarks"
+        ).value = "";
+
+
+        document.getElementById(
+            "examStart"
+        ).value = "";
+
+
+        document.getElementById(
+            "examEnd"
+        ).value = "";
+
+
+        document.getElementById(
+            "paperSubject"
+        ).value = "";
+
+
+        fileInput.value = "";
+
+
+        await refreshData();
+
+
+    } catch (error) {
+
+        console.error(
+            "Upload Paper Error:",
+            error
+        );
+
+
+        showMessage(
+            error.message,
+            "error"
+        );
+
+
+    } finally {
+
+        button.disabled = false;
+
+        button.textContent =
+            "Upload Question Paper";
+
+    }
+}
+
+
+/* =====================================================
+   SUBMISSIONS
+===================================================== */
+
+function renderSubmissions() {
+
+    const body =
+        document.getElementById(
+            "submissionTableBody"
+        );
+
+
+    if (!submissions.length) {
+
+        body.innerHTML =
+            '<tr><td colspan="8" class="empty">No submissions found.</td></tr>';
+
+        return;
+    }
+
+
+    body.innerHTML =
+        submissions.map(
+            item => {
+
+                const paperId =
+                    getSubmissionPaperId(
+                        item
+                    );
+
+
+                const studentId =
+                    getSubmissionStudentId(
+                        item
+                    );
+
+
+                const student =
+                    students.find(
+                        s =>
+                            String(
+                                getStudentId(s)
+                            ) ===
+                            String(studentId)
+                    );
+
+
+                const studentName =
+                    student
+                    ?
+                    getStudentName(student)
+                    :
+                    value(
+                        item,
+                        [
+                            "studentName",
+                            "Student Name",
+                            "StudentName"
+                        ]
+                    );
+
+
+                let subjectName =
+                    getSubmissionSubjectName(
+                        item
+                    );
+
+
+                if (!subjectName) {
+
+                    const subjectId =
+                        getSubmissionSubjectId(
+                            item
+                        );
+
+
+                    const subject =
+                        subjects.find(
+                            s =>
+                                String(
+                                    getSubjectId(s)
+                                ) ===
+                                String(subjectId)
+                        );
+
+
+                    if (subject) {
+
+                        subjectName =
+                            getSubjectName(
+                                subject
+                            );
+
+                    }
+
+                }
+
+
+                if (!subjectName) {
+
+                    const paper =
+                        papers.find(
+                            p =>
+                                String(
+                                    getPaperId(p)
+                                ) ===
+                                String(paperId)
+                        );
+
+
+                    if (paper) {
+
+                        const subjectId =
+                            getPaperSubjectId(
+                                paper
+                            );
+
+
+                        const subject =
+                            subjects.find(
+                                s =>
+                                    String(
+                                        getSubjectId(s)
+                                    ) ===
+                                    String(subjectId)
+                            );
+
+
+                        if (subject) {
+
+                            subjectName =
+                                getSubjectName(
+                                    subject
+                                );
+
+                        }
+
+                    }
+
+                }
+
+
+                const examName =
+                    value(
+                        item,
+                        [
+                            "examName",
+                            "Exam Name",
+                            "ExamName"
+                        ]
+                    );
+
+
+                const submissionType =
+                    value(
+                        item,
+                        [
+                            "submissionType",
+                            "Submission Type",
+                            "SubmissionType"
+                        ]
+                    );
+
+
+                const status =
+                    value(
+                        item,
+                        [
+                            "status",
+                            "Status"
+                        ]
+                    );
+
+
+                const photoCount =
+                    value(
+                        item,
+                        [
+                            "photoCount",
+                            "Photo Count",
+                            "PhotoCount"
+                        ]
+                    );
+
+
+                const photoUrls =
+                    getSubmissionPhotoUrls(
+                        item
+                    );
+
+
+                let photoButton = "";
+
+
+                if (
+                    photoUrls.length
+                ) {
+
+                    photoButton = `
+                        <div class="photo-buttons">
+
+                            <button
+                                class="btn-primary"
+                                onclick='openPhotoViewer(${JSON.stringify(photoUrls)})'
+                            >
+                                View Photos (${photoUrls.length})
+                            </button>
+
+                        </div>
+                    `;
+
+                } else {
+
+                    photoButton =
+                        '<span class="no-photo">No photo</span>';
+
+                }
+
+
+                let badge =
+                    "badge-pending";
+
+
+                if (
+                    String(status)
+                        .toLowerCase() ===
+                        "completed"
+                    ||
+                    String(status)
+                        .toLowerCase() ===
+                        "submitted"
+                ) {
+
+                    badge =
+                        "badge-completed";
+
+                }
+
+
+                return `
+                    <tr>
+
+                        <td>
+                            ${escapeHtml(
+                                paperId
+                            )}
+                        </td>
+
+                        <td>
+                            ${escapeHtml(
+                                studentName
+                            )}
+                        </td>
+
+                        <td>
+                            ${escapeHtml(
+                                subjectName
+                            )}
+                        </td>
+
+                        <td>
+                            ${escapeHtml(
+                                examName
+                            )}
+                        </td>
+
+                        <td>
+                            ${escapeHtml(
+                                submissionType
+                            )}
+                        </td>
+
+                        <td>
+
+                            <span
+                                class="badge ${badge}"
+                            >
+                                ${escapeHtml(
+                                    status
+                                )}
+                            </span>
+
+                        </td>
+
+                        <td>
+                            ${escapeHtml(
+                                photoCount ||
+                                photoUrls.length
+                            )}
+                        </td>
+
+                        <td>
+                            ${photoButton}
+                        </td>
+
+                    </tr>
+                `;
+
+            }
+        ).join("");
+}
+
+
+/* =====================================================
+   PHOTO VIEWER
+===================================================== */
+
+function openPhotoViewer(urls) {
+
+    if (!Array.isArray(urls)) {
+
+        urls = [urls];
+
+    }
+
+
+    currentPhotoUrls =
+        urls
+            .filter(Boolean)
+            .map(String);
+
+
+    if (!currentPhotoUrls.length) {
+
+        showMessage(
+            "No student submission photos found.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    currentPhotoIndex = 0;
+
+
+    updatePhotoViewer();
+
+
+    document
+        .getElementById("photoModal")
+        .classList.add("show");
+
+
+    document.body.style.overflow =
+        "hidden";
+
+}
+
+
+function updatePhotoViewer() {
+
+    const image =
+        document.getElementById(
+            "photoModalImage"
+        );
+
+
+    const counter =
+        document.getElementById(
+            "photoCounter"
+        );
+
+
+    const previous =
+        document.getElementById(
+            "photoPrevButton"
+        );
+
+
+    const next =
+        document.getElementById(
+            "photoNextButton"
+        );
+
+
+    const title =
+        document.getElementById(
+            "photoModalTitle"
+        );
+
+
+    if (!currentPhotoUrls.length) {
+
+        return;
+    }
+
+
+    image.src =
+        currentPhotoUrls[
+            currentPhotoIndex
+        ];
+
+
+    counter.textContent =
+        (
+            currentPhotoIndex + 1
+        ) +
+        " / " +
+        currentPhotoUrls.length;
+
+
+    title.textContent =
+        "Student Answer Sheet - Photo " +
+        (
+            currentPhotoIndex + 1
+        );
+
+
+    previous.disabled =
+        currentPhotoUrls.length <= 1;
+
+
+    next.disabled =
+        currentPhotoUrls.length <= 1;
+
+}
+
+
+function previousPhoto() {
+
+    if (
+        currentPhotoUrls.length <= 1
+    ) {
+        return;
+    }
+
+
+    currentPhotoIndex--;
+
+
+    if (
+        currentPhotoIndex < 0
+    ) {
+
+        currentPhotoIndex =
+            currentPhotoUrls.length - 1;
+
+    }
+
+
+    updatePhotoViewer();
+
+}
+
+
+function nextPhoto() {
+
+    if (
+        currentPhotoUrls.length <= 1
+    ) {
+        return;
+    }
+
+
+    currentPhotoIndex++;
+
+
+    if (
+        currentPhotoIndex >=
+        currentPhotoUrls.length
+    ) {
+
+        currentPhotoIndex = 0;
+
+    }
+
+
+    updatePhotoViewer();
+
+}
+
+
+function openCurrentPhotoInNewTab() {
+
+    if (
+        !currentPhotoUrls.length
+    ) {
+        return;
+    }
+
+
+    window.open(
+        currentPhotoUrls[
+            currentPhotoIndex
+        ],
+        "_blank"
+    );
+
+}
+
+
+function closePhotoModal() {
+
+    document
+        .getElementById("photoModal")
+        .classList.remove("show");
+
+
+    document
+        .getElementById("photoModalImage")
+        .src = "";
+
+
+    document.body.style.overflow =
+        "";
+
+
+    currentPhotoUrls = [];
+
+    currentPhotoIndex = 0;
+
+}
+
+
+function handlePhotoModalClick(event) {
+
+    if (
+        event.target.id ===
+        "photoModal"
+    ) {
+
+        closePhotoModal();
+
+    }
+
+}
+
+
+/* =====================================================
+   KEYBOARD PHOTO NAVIGATION
+===================================================== */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        const modal =
+            document.getElementById(
+                "photoModal"
+            );
+
+
+        if (
+            !modal.classList.contains(
+                "show"
+            )
+        ) {
+            return;
+        }
+
+
+        if (
+            event.key === "Escape"
+        ) {
+
+            closePhotoModal();
+
+        }
+
+
+        if (
+            event.key === "ArrowLeft"
+        ) {
+
+            previousPhoto();
+
+        }
+
+
+        if (
+            event.key === "ArrowRight"
+        ) {
+
+            nextPhoto();
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   RESULTS
+===================================================== */
+
+document.getElementById(
+    "resultMarks"
+).addEventListener(
+    "input",
+    calculatePercentage
+);
+
+
+document.getElementById(
+    "resultTotal"
+).addEventListener(
+    "input",
+    calculatePercentage
+);
+
+
+function calculatePercentage() {
+
+    const marks =
+        parseFloat(
+            document.getElementById(
+                "resultMarks"
+            ).value
+        );
+
+
+    const total =
+        parseFloat(
+            document.getElementById(
+                "resultTotal"
+            ).value
+        );
+
+
+    const percentageInput =
+        document.getElementById(
+            "resultPercentage"
+        );
+
+
+    const resultInput =
+        document.getElementById(
+            "resultStatus"
+        );
+
+
+    if (
+        !isNaN(marks) &&
+        !isNaN(total) &&
+        total > 0
+    ) {
+
+        const percentage =
+            (marks / total) * 100;
+
+
+        percentageInput.value =
+            percentage.toFixed(2) +
+            "%";
+
+
+        resultInput.value =
+            percentage >= 33
+            ? "Pass"
+            : "Fail";
+
+    } else {
+
+        percentageInput.value = "";
+
+        resultInput.value = "";
+
+    }
+
+}
+
+
+/* =====================================================
+   SAVE RESULT
+===================================================== */
+
+async function saveResult() {
+
+    const studentId =
+        document.getElementById(
+            "resultStudent"
+        ).value;
+
+
+    const paperId =
+        document.getElementById(
+            "resultPaper"
+        ).value;
+
+
+    const marks =
+        document.getElementById(
+            "resultMarks"
+        ).value;
+
+
+    const total =
+        document.getElementById(
+            "resultTotal"
+        ).value;
+
+
+    const remarks =
+        document.getElementById(
+            "resultRemarks"
+        ).value.trim();
+
+
+    const marksNumber =
+        parseFloat(marks);
+
+
+    const totalNumber =
+        parseFloat(total);
+
+
+    if (
+        !studentId ||
+        !paperId ||
+        marks === "" ||
+        total === "" ||
+        isNaN(marksNumber) ||
+        isNaN(totalNumber) ||
+        totalNumber <= 0
+    ) {
+
+        showMessage(
+            "Please fill all required result details.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    const calculatedPercentage =
+        (marksNumber / totalNumber) * 100;
+
+
+    const percentage =
+        calculatedPercentage.toFixed(2) +
+        "%";
+
+
+    const result =
+        calculatedPercentage >= 33
+        ? "Pass"
+        : "Fail";
+
+
+    document.getElementById(
+        "resultPercentage"
+    ).value = percentage;
+
+
+    document.getElementById(
+        "resultStatus"
+    ).value = result;
+
+
+    const submission =
+        findSubmission(
+            studentId,
+            paperId
+        );
+
+
+    if (!submission) {
+
+        showMessage(
+            "Result cannot be saved because no student submission was found for this question paper.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    try {
+
+        await api(
+            "saveResult",
+            {
+
+                studentId,
+
+                paperId,
+
+                marks,
+
+                totalMarks:
+                    total,
+
+                percentage,
+
+                result,
+
+                remarks
+
+            }
+        );
+
+
+        showMessage(
+            "Result saved / updated successfully."
+        );
+
+
+        document.getElementById(
+            "resultMarks"
+        ).value = "";
+
+
+        document.getElementById(
+            "resultTotal"
+        ).value = "";
+
+
+        document.getElementById(
+            "resultPercentage"
+        ).value = "";
+
+
+        document.getElementById(
+            "resultStatus"
+        ).value = "";
+
+
+        document.getElementById(
+            "resultRemarks"
+        ).value = "";
+
+
+        await refreshData();
+
+
+    } catch (error) {
+
+        showMessage(
+            error.message,
+            "error"
+        );
+    }
+}
+
+
+/* =====================================================
+   RENDER RESULTS
+===================================================== */
+
+function renderResults() {
+
+    const body =
+        document.getElementById(
+            "resultTableBody"
+        );
+
+
+    if (!results.length) {
+
+        body.innerHTML =
+            '<tr><td colspan="9" class="empty">No results found.</td></tr>';
+
+        return;
+    }
+
+
+    body.innerHTML =
+        results.map(
+            item => {
+
+                const studentId =
+                    value(
+                        item,
+                        [
+                            "studentId",
+                            "Student ID",
+                            "StudentId"
+                        ]
+                    );
+
+
+                const paperId =
+                    value(
+                        item,
+                        [
+                            "paperId",
+                            "Paper ID",
+                            "PaperId"
+                        ]
+                    );
+
+
+                const student =
+                    students.find(
+                        s =>
+                            String(
+                                getStudentId(s)
+                            ) ===
+                            String(studentId)
+                    );
+
+
+                const paper =
+                    papers.find(
+                        p =>
+                            String(
+                                getPaperId(p)
+                            ) ===
+                            String(paperId)
+                    );
+
+
+                const submission =
+                    findSubmission(
+                        studentId,
+                        paperId
+                    );
+
+
+                const studentName =
+                    student
+                    ?
+                    getStudentName(student)
+                    :
+                    studentId;
+
+
+                const paperName =
+                    paper
+                    ?
+                    (
+                        getPaperCode(paper) +
+                        " - " +
+                        getPaperTitle(paper)
+                    )
+                    :
+                    paperId;
+
+
+                let subjectName = "";
+
+
+                if (submission) {
+
+                    subjectName =
+                        getSubmissionSubjectName(
+                            submission
+                        );
+
+
+                    if (!subjectName) {
+
+                        const subjectId =
+                            getSubmissionSubjectId(
+                                submission
+                            );
+
+
+                        const subject =
+                            subjects.find(
+                                s =>
+                                    String(
+                                        getSubjectId(s)
+                                    ) ===
+                                    String(subjectId)
+                            );
+
+
+                        if (subject) {
+
+                            subjectName =
+                                getSubjectName(
+                                    subject
+                                );
+
+                        }
+
+                    }
+
+                }
+
+
+                if (!subjectName && paper) {
+
+                    const subjectId =
+                        getPaperSubjectId(
+                            paper
+                        );
+
+
+                    const subject =
+                        subjects.find(
+                            s =>
+                                String(
+                                    getSubjectId(s)
+                                ) ===
+                                String(subjectId)
+                        );
+
+
+                    if (subject) {
+
+                        subjectName =
+                            getSubjectName(
+                                subject
+                            );
+
+                    }
+
+                }
+
+
+                const marks =
+                    value(
+                        item,
+                        [
+                            "marks",
+                            "Marks",
+                            "marksObtained",
+                            "Marks Obtained"
+                        ]
+                    );
+
+
+                const total =
+                    value(
+                        item,
+                        [
+                            "totalMarks",
+                            "Total Marks",
+                            "TotalMarks"
+                        ]
+                    );
+
+
+                const percentage =
+                    value(
+                        item,
+                        [
+                            "percentage",
+                            "Percentage"
+                        ]
+                    );
+
+
+                const result =
+                    value(
+                        item,
+                        [
+                            "result",
+                            "Result"
+                        ]
+                    );
+
+
+                const remarks =
+                    value(
+                        item,
+                        [
+                            "remarks",
+                            "Remarks"
+                        ]
+                    );
+
+
+                let submissionStatus =
+                    "";
+
+
+                if (submission) {
+
+                    const status =
+                        value(
+                            submission,
+                            [
+                                "status",
+                                "Status"
+                            ]
+                        );
+
+
+                    submissionStatus =
+                        status ||
+                        "Submitted";
+
+
+                } else {
+
+                    submissionStatus =
+                        "Submission not found";
+
+                }
+
+
+                const submissionClass =
+                    submission
+                    ?
+                    "submission-linked"
+                    :
+                    "submission-not-linked";
+
+
+                return `
+                    <tr>
+
+                        <td>
+                            ${escapeHtml(
+                                studentName
+                            )}
+                        </td>
+
+                        <td>
+                            ${escapeHtml(
+                                subjectName ||
+                                "Subject not found"
+                            )}
+                        </td>
+
+                        <td>
+                            ${escapeHtml(
+                                paperName
+                            )}
+                        </td>
+
+                        <td>
+                            ${escapeHtml(
+                                marks
+                            )}
+                        </td>
+
+                        <td>
+                            ${escapeHtml(
+                                total
+                            )}
+                        </td>
+
+                        <td>
+                            ${escapeHtml(
+                                percentage
+                            )}
+                        </td>
+
+                        <td>
+
+                            <span
+                                class="badge ${
+                                    String(result)
+                                        .toLowerCase() ===
+                                        "pass"
+                                    ?
+                                    "badge-published"
+                                    :
+                                    "badge-unpublished"
+                                }"
+                            >
+                                ${escapeHtml(
+                                    result
+                                )}
+                            </span>
+
+                        </td>
+
+                        <td>
+                            ${escapeHtml(
+                                remarks
+                            )}
+                        </td>
+
+                        <td>
+
+                            <span
+                                class="${submissionClass}"
+                            >
+                                ${escapeHtml(
+                                    submissionStatus
+                                )}
+                            </span>
+
+                        </td>
+
+                    </tr>
+                `;
+
+            }
+        ).join("");
+}
+
+
+/* =====================================================
+   ESCAPE HTML
+===================================================== */
+
+function escapeHtml(value) {
+
+    if (
+        value === null ||
+        value === undefined
+    ) {
+
+        return "";
+
+    }
+
+
+    return String(value)
+
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+
+        .replace(
+            /</g,
+            "&lt;"
+        )
+
+        .replace(
+            />/g,
+            "&gt;"
+        )
+
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+function escapeAttr(value) {
+
+    return escapeHtml(value);
+
+}
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+function logout() {
+
+    if (
+        confirm(
+            "Are you sure you want to logout?"
+        )
+    ) {
+
+        closePhotoModal();
+
+        window.location.href =
+            "index.html";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
